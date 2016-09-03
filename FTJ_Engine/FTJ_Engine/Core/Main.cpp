@@ -1,0 +1,131 @@
+#pragma once
+//************************************************************
+//************ INCLUDES & DEFINES ****************************
+//************************************************************
+#include <time.h>
+
+#include "Main.h"
+
+#include "FTJ_Console.h"
+
+using namespace FTJ;
+
+Game::Game(HINSTANCE hinst, WNDPROC proc)
+{
+	xTime = new XTime();
+
+#pragma region WINDOW_INIT
+	// ****************** BEGIN WARNING ***********************// 
+	application = hinst;
+	appWndProc = proc;
+
+	WNDCLASSEX  wndClass;
+	ZeroMemory(&wndClass, sizeof(wndClass));
+	wndClass.cbSize = sizeof(WNDCLASSEX);
+	wndClass.lpfnWndProc = appWndProc;
+	wndClass.lpszClassName = L"DirectXApplication";
+	wndClass.hInstance = application;
+	wndClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+	wndClass.hbrBackground = (HBRUSH)(COLOR_WINDOWFRAME);
+	//wndClass.hIcon			= LoadIcon(GetModuleHandle(NULL), MAKEINTRESOURCE(IDI_FSICON));
+	RegisterClassEx(&wndClass);
+
+	RECT window_size = { 0, 0, BACKBUFFER_WIDTH, BACKBUFFER_HEIGHT };
+	AdjustWindowRect(&window_size, WS_OVERLAPPEDWINDOW, false);
+
+	window = CreateWindow(L"DirectXApplication", L"Bamtang: Laberinto", WS_OVERLAPPEDWINDOW & ~(WS_THICKFRAME | WS_MAXIMIZEBOX),
+		CW_USEDEFAULT, CW_USEDEFAULT, window_size.right - window_size.left, window_size.bottom - window_size.top,
+		NULL, NULL, application, this);
+
+	ShowWindow(window, SW_SHOW);
+	//********************* END WARNING ************************//
+#pragma endregion
+
+	FTJ::Console::CreateConsoleWindow();
+
+	m_pRenderManager = CRenderManager::GetInstance();
+	m_pRenderManager->Initialize(window, BACKBUFFER_WIDTH, BACKBUFFER_HEIGHT);
+
+
+	//==============================MAZE INITIALIZATION====================
+}
+
+//************************************************************
+//************ EXECUTION *************************************
+//************************************************************
+
+bool Game::Run()
+{
+	xTime->Signal();
+	float dt = (float)xTime->Delta();
+
+	static DWORD frameCount = 0;
+	frameCount++;
+	static DWORD framesPast = frameCount;
+	static DWORD prevCount = GetTickCount();
+	if (GetTickCount() - prevCount > 1000)
+	{
+		char buffer[256];
+		sprintf_s(buffer, "FTJ Engine | FPS - %d", frameCount - framesPast);
+		SetWindowTextA(window, buffer);
+		framesPast = frameCount;
+		prevCount = GetTickCount();
+	}
+
+	m_pRenderManager->Render();
+
+	return true;
+}
+
+//************************************************************
+//************ DESTRUCTION ***********************************
+//************************************************************
+
+bool Game::ShutDown()
+{
+
+	delete xTime;
+
+	UnregisterClass(L"DirectXApplication", application);
+	return true;
+}
+
+//************************************************************
+//************ WINDOWS RELATED *******************************
+//************************************************************
+
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow);
+LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wparam, LPARAM lparam);
+
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPTSTR, int)
+{
+	srand(unsigned int(time(0)));
+	Game myApp(hInstance, (WNDPROC)WndProc);
+	MSG msg; ZeroMemory(&msg, sizeof(msg));
+
+	//LOOP
+	while (msg.message != WM_QUIT && myApp.Run())
+	{
+
+
+		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+		{
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		}
+	}
+	myApp.ShutDown();
+	return 0;
+}
+LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+	if (GetAsyncKeyState(VK_ESCAPE))
+		message = WM_DESTROY;
+	switch (message)
+	{
+	case (WM_DESTROY) : { PostQuitMessage(0); }
+						break;
+	}
+	return DefWindowProc(hWnd, message, wParam, lParam);
+}
+//********************* END WINDOWS ************************//
