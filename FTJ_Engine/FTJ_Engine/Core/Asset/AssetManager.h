@@ -14,7 +14,6 @@ using namespace std;
 
 namespace FTJ
 {
-
 	typedef unsigned int uint;
 
 	class CMesh;
@@ -24,16 +23,40 @@ namespace FTJ
 		ID3D11ShaderResourceView* m_pSRV = NULL;
 	};
 
+	struct ThreadMeshData
+	{
+		std::string path;
+		ID3D11Device* device;
+		std::mutex* mutex;
+
+		std::unordered_map<string, CMesh*>* Meshes;
+	};
+
+	struct ThreadTextureData
+	{
+		const wchar_t* path;
+		ID3D11Device* device;
+		std::mutex* mutex;
+
+		std::unordered_map<wstring, Texture>* Textures;
+	};
+
 	class CAssetManager
 	{
 		ID3D11Device*	m_pDevice;
+		std::mutex mutex;
 
+		std::unordered_map<string, CMesh*> m_Meshes;
+		std::unordered_map<wstring, Texture> m_Textures;
+
+		void LoadModels();
 	public:
 		~CAssetManager();
 		CAssetManager();
 
 		void Initialize(ID3D11Device*	_device);
 		void Terminate();
+
 
 		CMesh* GetMesh(std::string _meshName);
 		Texture* GetTexture(std::wstring _textureName);

@@ -1,37 +1,5 @@
 <Models>
-
   <!--LEVEL MODELS-->
-  <ModelInfo Name="DeathMatchLevel" />
-  <ModelInfo Name="CaptureTheFlagLevel" />
-  <ModelInfo Name="SoccerLevel" />
-  <ModelInfo Name="GlassDomeModel" />
-
-
-  
-  <!--PRIMITIVES-->
-  <ModelInfo Name="Hammer" />
-  <ModelInfo Name="Wrench" />
-  <ModelInfo Name="Banana_Weapon" />
-  <ModelInfo Name="Spear_Weapon" />
-  
-  <ModelInfo Name="Cube" />
-  <ModelInfo Name="Player" />
-  <ModelInfo Name="Sphere" />
-
-  <ModelInfo Name="Capsule" />
-  <ModelInfo Name="Acid_Pool" />
-
-  <ModelInfo Name="Bomb" />
-  <ModelInfo Name="Sticky_Bomb" />
-  <ModelInfo Name="Land_Mine" />
-  <ModelInfo Name="Freeze_Bomb" />
-  <ModelInfo Name="BunnyEarsHat" />
-  <ModelInfo Name="ChristmasHat" />
-  <ModelInfo Name="CowboyHat" />
-  <ModelInfo Name="Crown" />
-  <ModelInfo Name="Nuke_Bomb" />
-  <ModelInfo Name="Acid_Water" />
-  <ModelInfo Name="Minion" />
-  <ModelInfo Name="Banana" />
-  <ModelInfo Name="SoccerBall" />
+  <ModelInfo Name="star.obj" />
+  <ModelInfo Name="hand.obj" />
 </Models>

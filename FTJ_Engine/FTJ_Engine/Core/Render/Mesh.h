@@ -24,7 +24,6 @@ namespace FTJ
 
 	class CMesh
 	{
-
 		ID3D11Buffer*	vertexbuffer;
 		ID3D11Buffer*	indexBuffer;
 

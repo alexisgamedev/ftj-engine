@@ -16,7 +16,7 @@ namespace FTJ
 		FILE *file;
 		fopen_s(&file, path, "r");
 		if (file == NULL){
-			printf("Fail: to open the file !\n");
+			printf("Fail: to open the file: %s\n", path);
 			return false;
 		}
 
@@ -84,6 +84,8 @@ namespace FTJ
 		{
 			_pMesh->indices.push_back(i);
 		}
+
+		return true;
 	}
 
 	int LoadBIN(const char* path, CMesh* _pMesh)
@@ -115,6 +117,8 @@ namespace FTJ
 
 		//LOAD MODEL
 		bool result = HandleMeshLoad(path, mesh);
+		if (!result)
+			return nullptr;
 
 		D3D11_BUFFER_DESC bufferDesc;
 		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));

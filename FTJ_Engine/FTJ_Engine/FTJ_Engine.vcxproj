@@ -78,6 +78,10 @@
   <ItemGroup>
     <ClCompile Include="Core\Asset\AssetManager.cpp" />
     <ClCompile Include="Core\Asset\DDSTextureLoader.cpp" />
+    <ClCompile Include="Core\Asset\TinyXML\tinystr.cpp" />
+    <ClCompile Include="Core\Asset\TinyXML\tinyxml.cpp" />
+    <ClCompile Include="Core\Asset\TinyXML\tinyxmlerror.cpp" />
+    <ClCompile Include="Core\Asset\TinyXML\tinyxmlparser.cpp" />
     <ClCompile Include="Core\Entity\GameObject.cpp" />
     <ClCompile Include="Core\Entity\IEntity.cpp" />
     <ClCompile Include="Core\Main.cpp" />
@@ -89,6 +93,8 @@
   <ItemGroup>
     <ClInclude Include="Core\Asset\AssetManager.h" />
     <ClInclude Include="Core\Asset\DDSTextureLoader.h" />
+    <ClInclude Include="Core\Asset\TinyXML\tinystr.h" />
+    <ClInclude Include="Core\Asset\TinyXML\tinyxml.h" />
     <ClInclude Include="Core\Entity\GameObject.h" />
     <ClInclude Include="Core\Entity\IEntity.h" />
     <ClInclude Include="Core\FTJ_Console.h" />
