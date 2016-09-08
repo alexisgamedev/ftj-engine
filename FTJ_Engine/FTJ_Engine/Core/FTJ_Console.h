@@ -60,9 +60,14 @@ namespace FTJ
 
 		}
 
-		void DestroyConsole()
+		static void DestroyConsole()
 		{
 			FreeConsole();
+		}
+
+		static void Log(const char* _message)
+		{
+			std::cout << _message << endl;
 		}
 	};
 }

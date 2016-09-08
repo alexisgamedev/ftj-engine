@@ -7,20 +7,16 @@
 #include <d3d11.h>
 #include <DirectXMath.h>
 
-
 using namespace DirectX;
 
 typedef unsigned int uint;
 
-#define NUMBER_VERTICES 20
-#define CUBE_VERTICES 776
-
-class CAssetManager;
-class CMesh;
-class Texture;
 
 namespace FTJ
 {
+	class CAssetManager;
+	class CMesh;
+	class Texture;
 	class CGameObject;
 
 	class CRenderManager
@@ -31,70 +27,33 @@ namespace FTJ
 		CRenderManager();
 		~CRenderManager();
 
-		//CAssetManager*				m_pAssetManager;
+		CAssetManager*				m_pAssetManager;
 		CCamera						m_Camera;
 
-
-		// TODO: PART 1 STEP 2
 		ID3D11Device*					device;
-		ID3D11RenderTargetView*			RTV;
 		ID3D11DeviceContext*			context;
+		ID3D11RenderTargetView*			RTV;
 		IDXGISwapChain*					swapchain;
 		D3D11_VIEWPORT*					viewports;
 
+		ID3D11Texture2D*				depthBuffer;
+		ID3D11DepthStencilView*			DSV;
+		ID3D11SamplerState*				samplerState;
+
 		//SHADERS
-		ID3D11VertexShader*				VSInstace;//INSTANCE BUFFER
-		ID3D11VertexShader*				VStexture;//NO INSTANCE BUFFER
-		ID3D11PixelShader*				PStexture;//LIT
-		ID3D11PixelShader*				PSunlit;//UNLIT
+		ID3D11InputLayout*				layoutTexture;
+		ID3D11VertexShader*				VStexture;
+		ID3D11PixelShader*				PStexture;
 
 		//CBUFFERS
 		ID3D11Buffer*					pixelCBuffer;
-		ID3D11Buffer*					constantBuffer;
 		ID3D11Buffer*					constantBufferScene;
-		// TODO: PART 3 STEP 2b
 
-		struct SEND_TO_VRAM
-		{
-			XMMATRIX matrices[4];
-		};
-		SEND_TO_VRAM toShader;
-
-		struct SCENE_TO_PS
+		struct LIGHT_BUFFER_PS
 		{
 			XMFLOAT4 lightDirection;
-			XMFLOAT4 lightPosition;
-
-			XMFLOAT4 spotPosition;
-			XMFLOAT4 spotDirection;
-			XMFLOAT4 eyePos;
 		};
-		SCENE_TO_PS sceneToPS;
-
-		// TODO: PART 3 STEP 4a
-
-		ID3D11Texture2D*				depthBuffer;
-		ID3D11DepthStencilView*			DSV;
-
-		ID3D11RasterizerState*			skyboxRasterState;
-		ID3D11RasterizerState*			rasterState;
-
-		ID3D11SamplerState*				samplerState;
-		ID3D11InputLayout*				layoutTexture;
-
-		//SKYBOX
-		ID3D11VertexShader*				VScubemap;
-		ID3D11PixelShader*				PScubemap;
-		ID3D11Texture2D*				skyboxTexture;
-
-		SCENE_BUFFER					sceneToGS;
-		ID3D11Buffer*					cbufferGS;
-		ID3D11GeometryShader*			GStexture;
-
-
-		//MULTI TEXTURING
-		ID3D11PixelShader*				PSadvanced;//STAR
-		ID3D11VertexShader*				VSadvanced;//STAR
+		LIGHT_BUFFER_PS sceneToPS;
 
 		std::vector<CGameObject*>		m_vRenderableObjects;
 	public:

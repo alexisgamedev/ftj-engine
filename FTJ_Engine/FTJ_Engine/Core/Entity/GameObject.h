@@ -2,11 +2,12 @@
 #include "IEntity.h"
 #include <string>
 
-class CMesh;	
 //class CObjectManager;
 
 namespace FTJ
 {
+	class CMesh;
+	class Texture;
 
 	struct RenderData
 	{

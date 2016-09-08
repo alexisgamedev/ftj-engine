@@ -16,6 +16,12 @@
     <Filter Include="Core">
       <UniqueIdentifier>{451c043f-9a9c-451b-aa08-2eade5957674}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Render">
+      <UniqueIdentifier>{8a862a11-7c44-48a0-8417-19b4864b9914}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Render\Shaders">
+      <UniqueIdentifier>{8ce968a9-70ce-4c57-b5a7-12565a3c50c8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
@@ -41,6 +47,9 @@
     </ClCompile>
     <ClCompile Include="Core\Render\FTJ_RenderManager.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\Mesh.cpp">
+      <Filter>Render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -71,5 +80,16 @@
     <ClInclude Include="Core\Asset\DDSTextureLoader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Core\Render\Mesh.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Assets\Shaders\Texture_PS.hlsl">
+      <Filter>Render\Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="Assets\Shaders\Texture_VS.hlsl">
+      <Filter>Render\Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

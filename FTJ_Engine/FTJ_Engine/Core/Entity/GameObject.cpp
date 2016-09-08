@@ -27,7 +27,7 @@ namespace FTJ
 	{
 		m_tRenderData.bIsVisible = _bShow;
 
-		CMesh* _mesh = CRenderManager::GetInstance()->FindMesh(_meshName);
+		FTJ::CMesh* _mesh = CRenderManager::GetInstance()->FindMesh(_meshName);
 		if (m_tRenderData.m_pMesh == NULL && _mesh != NULL)
 		{
 			//register for the 1st time in Render Array
@@ -43,7 +43,7 @@ namespace FTJ
 	}
 	void CGameObject::SetTexture(std::wstring _textureName)
 	{
-		Texture* _texture = CRenderManager::GetInstance()->FindTexture(_textureName);
+		FTJ::Texture* _texture = CRenderManager::GetInstance()->FindTexture(_textureName);
 		if (_texture)
 			m_tRenderData.m_pTexture = _texture;
 		else

@@ -83,6 +83,7 @@ bool Game::Run()
 
 bool Game::ShutDown()
 {
+	FTJ::Console::DestroyConsole();
 
 	delete xTime;
 
@@ -106,8 +107,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPTSTR, int)
 	//LOOP
 	while (msg.message != WM_QUIT && myApp.Run())
 	{
-
-
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
 			TranslateMessage(&msg);

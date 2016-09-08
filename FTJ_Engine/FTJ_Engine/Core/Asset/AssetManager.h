@@ -12,81 +12,33 @@
 using namespace DirectX;
 using namespace std;
 
-typedef unsigned int uint;
-
-#ifndef MeshVertex
-typedef struct MeshVertex
+namespace FTJ
 {
-	XMFLOAT3 pos;
-	XMFLOAT3 uv;
-	XMFLOAT3 normal;
-}MeshVertex;
-#endif
 
-class CMesh
-{
-	uint			*indices;
-	MeshVertex		*vertices;
+	typedef unsigned int uint;
 
-	uint			 indexCount;
-	ID3D11Buffer*	vertexbuffer;
-	ID3D11Buffer*	indexBuffer;
-public:
+	class CMesh;
 
-	CMesh(const char *path, ID3D11Device *device);
-	~CMesh();
+	class Texture {
+	public:
+		ID3D11ShaderResourceView* m_pSRV = NULL;
+	};
 
-	void Draw(ID3D11DeviceContext *context);
-	void DrawMultiple(ID3D11DeviceContext *context, int amount);
-};
+	class CAssetManager
+	{
+		ID3D11Device*	m_pDevice;
 
-class Texture {
-public:
-	ID3D11ShaderResourceView* m_pSRV = NULL;
-};
+	public:
+		~CAssetManager();
+		CAssetManager();
 
-struct ThreadMeshData
-{
-	//CMesh**			mesh;
-	const char*		path;
-	ID3D11Device*	device;
+		void Initialize(ID3D11Device*	_device);
+		void Terminate();
 
-	std::mutex *mutex;
+		CMesh* GetMesh(std::string _meshName);
+		Texture* GetTexture(std::wstring _textureName);
 
-	std::unordered_map<std::string, CMesh*>* vMeshes;
-};
-struct ThreadTextureData
-{
-	//CMesh**			mesh;
-	const wchar_t*		path;
-	ID3D11Device*	device;
+	private:
+	};
 
-	std::mutex *mutex;
-
-	std::unordered_map<std::wstring, Texture>* vTextures;
-};
-
-void LoadMesh(ThreadMeshData *data);
-
-
-class CAssetManager
-{
-	ID3D11Device*	m_pDevice;
-	std::mutex		m_Mutex;
-
-	std::unordered_map<std::string, CMesh*> m_vMeshes;
-	std::unordered_map<std::wstring, Texture> m_vTextures;
-
-public:
-	~CAssetManager();
-	CAssetManager();
-
-	void Initialize(ID3D11Device*	_device);
-	void Terminate();
-
-	CMesh* GetMesh(std::string _meshName);// const;
-	Texture* GetTexture(std::wstring _textureName);// const;
-
-private:
-};
-
+}

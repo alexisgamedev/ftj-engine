@@ -2,21 +2,12 @@
 #include "../Asset/AssetManager.h"
 
 //SHADERS
-#include "..\..\Assets\Shaders\CompiledShaders\Trivial_GS.csh"
-
 #include "..\..\Assets\Shaders\CompiledShaders\Texture_VS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\Instance_VS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\Skybox_VS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\BumpedSpecularDiff.csh"
-
-#include "..\..\Assets\Shaders\CompiledShaders\Skybox_PS.csh"
 #include "..\..\Assets\Shaders\CompiledShaders\Texture_PS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\Trivial_PS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\DirectionalLight_PS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\BumpedSpecularDiff_PS.csh"
 
 //MODEL RELATED
 #include "../Entity/GameObject.h"
+#include "Mesh.h"
 
 namespace FTJ
 {
@@ -76,8 +67,6 @@ namespace FTJ
 
 		hr = device->CreateRenderTargetView(pBuffer, NULL, &RTV);
 		pBuffer->Release();//**
-		//auto fda = hr;
-		// TODO: PART 1 STEP 5
 
 		viewports = new D3D11_VIEWPORT[1];
 		viewports[0].TopLeftX =
@@ -87,31 +76,11 @@ namespace FTJ
 		viewports[0].MinDepth = 0;
 		viewports[0].MaxDepth = 1;
 
+		context->RSSetViewports(1, &viewports[0]);
+
 #pragma endregion
 
-		//CONSTANT BUFFER
-#if 1
-		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
-		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_DYNAMIC;// D3D11_USAGE::D3D11_USAGE_DEFAULT;
-		bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;//NULL;
-		bufferDesc.ByteWidth = sizeof(SEND_TO_VRAM);
-		bufferDesc.StructureByteStride = 0;
-
-		toShader.matrices[0] = XMMatrixTranslation(4, -1, 4);
-		toShader.matrices[1] = XMMatrixTranslation(-4, -1, 4);
-		toShader.matrices[2] = XMMatrixTranslation(4, -1, -4);
-		toShader.matrices[3] = XMMatrixTranslation(-4, -1, -4);
-
-		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
-		pInitial.pSysMem = &toShader;
-		pInitial.SysMemPitch = 0; //sizeof(SEND_TO_VRAM);
-		pInitial.SysMemSlicePitch = 0;// 1;
-
-		hr = device->CreateBuffer(&bufferDesc, &pInitial, &constantBuffer);
-
-#endif
-		//CONSTANT BUFFER SCENE
+		//CONSTANT BUFFER SCENE/ CAMERA
 #if 1
 		m_Camera.GetSceneBuffer()->worldMatrix = XMMatrixIdentity();
 
@@ -146,26 +115,11 @@ namespace FTJ
 		sceneToPS.lightDirection.z = 0.5f;
 		sceneToPS.lightDirection.w = 0.f;
 
-		sceneToPS.lightPosition.x = 0.f;
-		sceneToPS.lightPosition.y = 2.f;
-		sceneToPS.lightPosition.z = 0.f;
-		sceneToPS.lightPosition.w = 1.f;
-
-		sceneToPS.spotPosition.x = 0.f;
-		sceneToPS.spotPosition.y = 1.5f;
-		sceneToPS.spotPosition.z = -2.f;
-		sceneToPS.spotPosition.w = 0.f;
-
-		sceneToPS.spotDirection.x = 0.f;
-		sceneToPS.spotDirection.y = -1.f;
-		sceneToPS.spotDirection.z = 0.f;
-		sceneToPS.spotDirection.w = 0.f;
-
 		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
 		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_DYNAMIC;// D3D11_USAGE::D3D11_USAGE_DEFAULT;
 		bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;//NULL;
-		bufferDesc.ByteWidth = sizeof(SCENE_TO_PS);
+		bufferDesc.ByteWidth = sizeof(LIGHT_BUFFER_PS);
 		bufferDesc.StructureByteStride = 0;
 
 		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
@@ -176,10 +130,8 @@ namespace FTJ
 		hr = device->CreateBuffer(&bufferDesc, &pInitial, &pixelCBuffer);
 
 #endif
-		//m_pAssetManager = new CAssetManager();
-		//m_pAssetManager->Initialize(device);
 
-#pragma region DEPTH_BUFFER
+#pragma region DEPTH BUFFER
 		D3D11_TEXTURE2D_DESC descDepth;
 		memset(&descDepth, 0, sizeof(D3D11_TEXTURE2D_DESC));
 		descDepth.Width = _windowWidth;
@@ -203,29 +155,13 @@ namespace FTJ
 		hr = device->CreateTexture2D(&descDepth, NULL, &depthBuffer);
 		hr = device->CreateDepthStencilView(depthBuffer, &descDSV, &DSV);
 
-		//context->OMSetDepthStencilState(DSV, 0);
-		D3D11_RASTERIZER_DESC rasterDesc;
-		memset(&rasterDesc, 0, sizeof(D3D11_RASTERIZER_DESC));
-
-		rasterDesc.FillMode = D3D11_FILL_MODE::D3D11_FILL_SOLID;
-		rasterDesc.CullMode = D3D11_CULL_MODE::D3D11_CULL_BACK;
-		rasterDesc.FrontCounterClockwise = false;
-		rasterDesc.DepthClipEnable = true;
-
-		hr = device->CreateRasterizerState(&rasterDesc, &rasterState);
 		context->OMSetRenderTargets(1, &RTV, DSV);
-
 #pragma endregion
-
-#pragma region TEXTURE_LOAD
-
 
 #pragma region LAYOUT
 		// ADD SHADERS TO PROJECT, SET BUILD OPTIONS & COMPILE
-		hr = device->CreateVertexShader(Instance_VS, sizeof(Instance_VS), NULL, &VSInstace);
 		hr = device->CreateVertexShader(Texture_VS, sizeof(Texture_VS), NULL, &VStexture);
-		hr = device->CreatePixelShader(DirectionalLight_PS, sizeof(DirectionalLight_PS), NULL, &PStexture);
-		hr = device->CreatePixelShader(Texture_PS, sizeof(Texture_PS), NULL, &PSunlit);
+		hr = device->CreatePixelShader(Texture_PS, sizeof(Texture_PS), NULL, &PStexture);
 
 		// TODO: PART 2 STEP 8a
 		D3D11_INPUT_ELEMENT_DESC vLayoutT[] =
@@ -239,7 +175,7 @@ namespace FTJ
 		hr = device->CreateInputLayout(vLayoutT, 3, Texture_VS, sizeof(Texture_VS), &layoutTexture);
 #pragma endregion
 
-		//float borderColor[4] = {1.f,1.f,1.f,1.f};
+#pragma region SAMPLER_STATE
 		D3D11_SAMPLER_DESC samplerDesc;
 		memset(&samplerDesc, 0, sizeof(D3D11_SAMPLER_DESC));
 		samplerDesc.Filter = D3D11_FILTER::D3D11_FILTER_MIN_MAG_MIP_LINEAR;
@@ -256,116 +192,49 @@ namespace FTJ
 		samplerDesc.BorderColor[3] = 1.f;
 
 		hr = device->CreateSamplerState(&samplerDesc, &samplerState);
-
 #pragma endregion
 
-#pragma region CUBEMAP
-		//CreateDDSTextureFromFile(device, L"skybox.dds", NULL, &cubemapSRV, 6);
-
-		hr = device->CreateVertexShader(Skybox_VS, sizeof(Skybox_VS), NULL, &VScubemap);
-		hr = device->CreatePixelShader(Skybox_PS, sizeof(Skybox_PS), NULL, &PScubemap);
-
-		memset(&rasterDesc, 0, sizeof(D3D11_RASTERIZER_DESC));
-		rasterDesc.FillMode = D3D11_FILL_MODE::D3D11_FILL_SOLID;
-		rasterDesc.CullMode = D3D11_CULL_MODE::D3D11_CULL_BACK;
-		rasterDesc.FrontCounterClockwise = true;
-		rasterDesc.DepthClipEnable = true;
-		hr = device->CreateRasterizerState(&rasterDesc, &skyboxRasterState);
-#pragma endregion
-
+		m_pAssetManager = new CAssetManager();
+		m_pAssetManager->Initialize(device);
 	}
 
 	void CRenderManager::Terminate()
 	{
-		//m_pAssetManager->Terminate();
-		//delete m_pAssetManager;
+		m_pAssetManager->Terminate();
+		delete m_pAssetManager;
 
-		delete[]viewports;
-
-		//GS
-		GStexture->Release();
-		cbufferGS->Release();
-
-		//Advanced 
-
-		VSadvanced->Release();
-		PSadvanced->Release();
-
-		//SKYBOX
-		VScubemap->Release();
-		PScubemap->Release();
-		skyboxRasterState->Release();
-
-		//RTT
-		PSunlit->Release();
 		pixelCBuffer->Release();
-
-		constantBuffer->Release();
 		constantBufferScene->Release();
 
-		depthBuffer->Release();
-		DSV->Release();
-		rasterState->Release();
-		samplerState->Release();
-
-		VSInstace->Release();
 		VStexture->Release();
 		PStexture->Release();
 		layoutTexture->Release();
 
+		depthBuffer->Release();
+		DSV->Release();
+		samplerState->Release();
+
+		delete[]viewports;
+
 		swapchain->Release();
-		device->Release();
 		RTV->Release();
 		context->Release();
+		device->Release();
 	}
 
 	void CRenderManager::Render()
 	{
+		float clearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
+		context->ClearRenderTargetView(RTV, clearColor);
+		context->ClearDepthStencilView(DSV, D3D11_CLEAR_FLAG::D3D11_CLEAR_DEPTH, 1.0f, 0);
+
 		context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY::D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		context->IASetInputLayout(layoutTexture);
-		float clearColor[4] = { 0.5f, 5.f, 1.f, 1.f };
-		context->RSSetViewports(1, viewports);
-
-		//SKYBOX
-#if 0
-		context->GSSetShader(nullptr, 0, 0);
-
-		clearColor[0] = 0.f;
-		clearColor[1] = 0.f;
-		clearColor[2] = 1.f;
-		context->IASetInputLayout(layoutTexture);
-		context->RSSetState(skyboxRasterState);
-		context->OMSetRenderTargets(1, &RTV, DSV);
-		context->ClearRenderTargetView(RTV, clearColor);
-
-		context->VSSetShader(VScubemap, 0, 0);
-		context->PSSetShader(PScubemap, 0, 0);
-
-		context->PSSetShaderResources(0, 1, &m_pAssetManager->GetTexture(L"skybox.dds")->m_pSRV);
-
-		XMVECTOR tempView = m_Camera.GetPosition();
-		XMMATRIX tempWorld = m_Camera.GetSceneBuffer()->worldMatrix;
-
-		m_Camera.GetSceneBuffer()->worldMatrix = XMMatrixIdentity();
-		m_Camera.GetSceneBuffer()->worldMatrix.r[3] = tempView;
-		ReMap(context);
-
-		context->PSSetSamplers(0, 1, &samplerState);
-		m_pAssetManager->GetMesh("box.obj")->Draw(context);
-
-		m_Camera.GetSceneBuffer()->worldMatrix = tempWorld;
-		context->ClearDepthStencilView(DSV, D3D11_CLEAR_FLAG::D3D11_CLEAR_DEPTH, 1.0f, 0);
-#endif
-		//END CUBE
-
-		//3RD TYPE OF DRAW CALLS: not instanced
-		context->RSSetState(rasterState);
 
 		context->VSSetShader(VStexture, nullptr, 0);
 
 		context->PSSetSamplers(0, 1, &samplerState);
 		context->PSSetShader(PStexture, nullptr, 0);
-
 
 		for (size_t i = 0; i < m_vRenderableObjects.size(); i++)
 		{
@@ -386,9 +255,6 @@ namespace FTJ
 
 		//PRESENT
 		swapchain->Present(0, 0);
-		context->OMSetRenderTargets(0, NULL, NULL);
-		ID3D11ShaderResourceView *temp = nullptr;
-		context->PSSetShaderResources(0, 1, &temp);
 	}
 
 	void CRenderManager::RegisterRenderableObject(CGameObject* _obj)
@@ -402,13 +268,11 @@ namespace FTJ
 
 	CMesh* CRenderManager::FindMesh(std::string _meshName)
 	{
-		return nullptr;
-		//return m_pAssetManager->GetMesh(_meshName);
+		return m_pAssetManager->GetMesh(_meshName);
 	}
 	Texture* CRenderManager::FindTexture(std::wstring _textureName)
 	{
-		return nullptr;
-		//return m_pAssetManager->GetTexture(_textureName);
+		return m_pAssetManager->GetTexture(_textureName);
 	}
 
 	void CRenderManager::ReMap(ID3D11DeviceContext* c)
