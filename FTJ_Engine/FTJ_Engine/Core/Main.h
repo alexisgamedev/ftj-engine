@@ -22,6 +22,10 @@ using namespace std;
 #pragma endregion
 
 #include "Render\FTJ_RenderManager.h"
+#include "Events\EventManager.h"
+#include "Input\InputManager.h"
+
+#include "../Game/Entities/Player.h"
 
 class Game
 {
@@ -29,7 +33,11 @@ class Game
 	WNDPROC				appWndProc;
 	HWND				window;
 
+	FTJ::CInputManager*		m_pInputManager;
+	FTJ::CEventManager*		m_pEventManager;
 	FTJ::CRenderManager*	m_pRenderManager;
+
+	CPlayer *m_pPlayer;
 
 	XTime*				xTime;
 

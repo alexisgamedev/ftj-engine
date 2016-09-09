@@ -5,7 +5,6 @@
 #include <time.h>
 
 #include "Main.h"
-
 #include "FTJ_Console.h"
 
 using namespace FTJ;
@@ -13,6 +12,8 @@ using namespace FTJ;
 Game::Game(HINSTANCE hinst, WNDPROC proc)
 {
 	xTime = new XTime();
+
+	CInputManager::CreateInstance();
 
 #pragma region WINDOW_INIT
 	// ****************** BEGIN WARNING ***********************// 
@@ -46,8 +47,20 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	m_pRenderManager = CRenderManager::GetInstance();
 	m_pRenderManager->Initialize(window, BACKBUFFER_WIDTH, BACKBUFFER_HEIGHT);
 
+	m_pEventManager = CEventManager::GetInstance();
+	m_pEventManager->Initialize();
 
-	//==============================MAZE INITIALIZATION====================
+	m_pInputManager = CInputManager::GetInstance();
+	//m_pInputManager->EnableAnyKeyTracking();
+
+	m_pInputManager->ActivateKey(' ');
+	m_pInputManager->ActivateKey('A');
+	m_pInputManager->BindKeyPressEvent(' ', "SPACEBAR_PRESS");
+	m_pInputManager->BindKeyPressEvent('A', "A_PRESS");
+
+	m_pPlayer = new CPlayer();
+	m_pPlayer->RegisterForEvent("A_PRESS");
+	m_pPlayer->RegisterForEvent("SPACEBAR_PRESS");
 }
 
 //************************************************************
@@ -72,6 +85,10 @@ bool Game::Run()
 		prevCount = GetTickCount();
 	}
 
+	m_pEventManager->Update();
+	m_pInputManager->UpdateKeyStates(dt);
+	m_pPlayer->Update(dt);
+
 	m_pRenderManager->Render();
 
 	return true;
@@ -83,6 +100,11 @@ bool Game::Run()
 
 bool Game::ShutDown()
 {
+	delete m_pPlayer;
+
+	CInputManager::DestroyInstance();
+	CEventManager::GetInstance()->Terminate();
+
 	FTJ::Console::DestroyConsole();
 
 	delete xTime;
@@ -104,6 +126,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPTSTR, int)
 	Game myApp(hInstance, (WNDPROC)WndProc);
 	MSG msg; ZeroMemory(&msg, sizeof(msg));
 
+
 	//LOOP
 	while (msg.message != WM_QUIT && myApp.Run())
 	{
@@ -122,8 +145,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		message = WM_DESTROY;
 	switch (message)
 	{
+	case WM_CREATE:
+		break;
+
 	case (WM_DESTROY) : { PostQuitMessage(0); }
 						break;
+	default:
+			CInputManager::GetInstance()->HandleWindowMessages(message, wParam, lParam);
+		break;
 	}
 	return DefWindowProc(hWnd, message, wParam, lParam);
 }

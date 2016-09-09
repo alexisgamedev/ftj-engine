@@ -68,13 +68,13 @@ namespace FTJ
 			threadTextureData.mutex = &mutex;
 
 			wstring filePath = TEXTURE_PATH;
-			for (size_t i = 0; i < textureAmount; i++)
+			for (int i = 0; i < textureAmount; i++)
 			{
 				threadTextureData.path = (filePath + textureNames[i]).c_str();
 				threads.push_back(thread(LoadTextureAsync, &threadTextureData));
 			}
 
-			for (size_t i = 0; i < textureAmount; i++)
+			for (int i = 0; i < textureAmount; i++)
 			{
 				if (threads[i].joinable())
 					threads[i].join();

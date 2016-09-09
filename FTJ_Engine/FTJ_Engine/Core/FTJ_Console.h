@@ -1,3 +1,6 @@
+#pragma once
+
+#include <Windows.h>
 #include <iostream>
 #include <io.h>
 #include <fcntl.h>
@@ -56,7 +59,7 @@ namespace FTJ
 			freopen("CONOUT$", "w", stdout);
 			freopen("CONOUT$", "w", stderr);
 
-			ios::sync_with_stdio();
+			std::ios::sync_with_stdio();
 
 		}
 
@@ -67,7 +70,7 @@ namespace FTJ
 
 		static void Log(const char* _message)
 		{
-			std::cout << _message << endl;
+			std::cout << _message << std::endl;
 		}
 	};
 }

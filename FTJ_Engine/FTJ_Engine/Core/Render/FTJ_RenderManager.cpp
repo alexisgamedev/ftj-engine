@@ -224,7 +224,7 @@ namespace FTJ
 
 	void CRenderManager::Render()
 	{
-		float clearColor[4] = { 1.0f, 0.2f, 0.2f, 1.f };
+		float clearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
 		context->ClearRenderTargetView(RTV, clearColor);
 		context->ClearDepthStencilView(DSV, D3D11_CLEAR_FLAG::D3D11_CLEAR_DEPTH, 1.0f, 0);
 
