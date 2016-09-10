@@ -6,81 +6,41 @@
 
 #include "../AttackCommand.h"
 
-//char* AttackNames[] = { "PUNCH","KICK","ROLL"};
+//char* AttackNames[] = { "PUNCH","KICK","JUMP"};
 
 char* Combos[] = { "JJJ", "KKL", "JKLL", "JKLJKK" };
 char* ComboNames[] = { "UPPER_CUT!", "WHEEL_KICK!", "KIKOKEN!!", "HADOKEN!!!" };
 
 CPlayer::CPlayer() : CListener(this)
 {
-	attackTimer = 0.f;
 }
-
-
 CPlayer::~CPlayer()
 {
 }
 
 /*virtual*/ void CPlayer::HandleEvent(const CEvent* pEvent) /*override*/
 {
-	//if (pEvent->GetEventID() == "SPACEBAR_PRESS")
-	//{
-	//	std::string msg = "Event Triggered : ";
-	//	msg += pEvent->GetEventID();
-
-	//	Console::Log(msg.c_str());
-	//}
 }
 
 /*virtual*/ void CPlayer::Update(const float _fDeltaTime) /*override*/
 {
-	if (m_AttackSequence.size() > 0)
-	{
-		attackTimer += _fDeltaTime;
-		CAttackCommand* first = m_AttackSequence.front();
-
-		if (attackTimer >= first->GetAttackDuration())
-		{
-			attackTimer = 0.f;
-			m_AttackSequence.pop();
-		}
-
-	}
+	//Actualizar cola
+	//Si el movimiento mas antiguo ya fue procesado, eliminarlo de la cola
+	//*Para simular el procesamiento de un movimiento usando el tiempo
+	//almacenado en el comando, a traves de la funcion GetAttackDuration()
 }
 
+//Func - Attack: Invocada por el AttackCommand
 void CPlayer::Attack(CAttackCommand* _command)
 {
-	//Add new attack command
-	m_AttackSequence.push(_command);
+	//Agregar nuevo/ultimo comando a la cola
 
-	//build string
-	comboString.clear();
+	//Generar secuencia de caracteres basado en la cola
 
-	auto iter = m_AttackSequence._Get_container().begin();
-	auto end = m_AttackSequence._Get_container().end();
-	for ( ; iter != end ; ++iter)
-	{
-		comboString += (*iter)->GetAttackKey();
-	}
-	Console::Log(comboString.c_str());
-
-	//check for combo
-	for (size_t i = 0; i < 4; i++)
-	{
-		if (comboString == Combos[i])
-		{
-			Console::Log(ComboNames[i]);
-			return;
-		}
-	}
-
-	return;
-
-	//else, print regular attack
-	if (_command->GetAttackKey() == 'J')
-		Console::Log("PUNCH");
-	else if (_command->GetAttackKey() == 'K')
-		Console::Log("KICK");
-	else
-		Console::Log("JUMP");
+	//Validar si la secuencia es igual a alguno de los combos
+	  //SI es un combo:
+		//Imprimir nombre del combo
+		//vaciar la cola
+	  //NO es un combo:
+	  //Imprimir nombre del ultimo moviemiento: PUNCH, KICK o JUMP
 }

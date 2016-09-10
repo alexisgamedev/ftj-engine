@@ -52,15 +52,10 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	m_pEventManager->Initialize();
 
 	m_pInputManager = CInputManager::GetInstance();
-	//m_pInputManager->EnableAnyKeyTracking();
 
 	m_pInputManager->ActivateKey('J');
 	m_pInputManager->ActivateKey('K');
 	m_pInputManager->ActivateKey('L');
-
-	//m_pInputManager->ActivateKey(' ');
-	//m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
-	//m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
 
 	m_pPlayer = new CPlayer();
 
@@ -114,6 +109,7 @@ bool Game::Run()
 
 bool Game::ShutDown()
 {
+	delete []attackCommands;
 	delete m_pPlayer;
 
 	CInputManager::DestroyInstance();
