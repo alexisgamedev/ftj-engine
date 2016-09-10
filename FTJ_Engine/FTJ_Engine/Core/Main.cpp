@@ -7,9 +7,10 @@
 #include "Main.h"
 #include "FTJ_Console.h"
 
+
 using namespace FTJ;
 
-Game::Game(HINSTANCE hinst, WNDPROC proc)
+Game::Game(HINSTANCE hinst, WNDPROC proc) 
 {
 	xTime = new XTime();
 
@@ -53,16 +54,19 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	m_pInputManager = CInputManager::GetInstance();
 	//m_pInputManager->EnableAnyKeyTracking();
 
-	m_pInputManager->ActivateKey(' ');
-	m_pInputManager->BindKeyPressEvent(' ', "SPACEBAR_PRESS");
-	m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
-	m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
+	m_pInputManager->ActivateKey('J');
+	m_pInputManager->ActivateKey('K');
+	m_pInputManager->ActivateKey('L');
+
+	//m_pInputManager->ActivateKey(' ');
+	//m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
+	//m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
 
 	m_pPlayer = new CPlayer();
-	m_pPlayer->RegisterForEvent("SPACEBAR_PRESS");
-	m_pPlayer->RegisterForEvent("SPACEBAR_RELEASE");
-	m_pPlayer->RegisterForEvent("SPACEBAR_DOWN");
 
+	attackCommands[0] = new CAttackCommand('J');
+	attackCommands[1] = new CAttackCommand('K');
+	attackCommands[2] = new CAttackCommand('L');
 }
 
 //************************************************************
@@ -88,11 +92,19 @@ bool Game::Run()
 	}
 
 	m_pEventManager->Update();
-	m_pInputManager->UpdateKeyStates(dt);
+
+	if (CInputManager::GetInstance()->GetKeyPress('J'))
+		attackCommands[0]->Execute(m_pPlayer);
+	if (CInputManager::GetInstance()->GetKeyPress('K'))
+		attackCommands[1]->Execute(m_pPlayer);
+	if (CInputManager::GetInstance()->GetKeyPress('L'))
+		attackCommands[2]->Execute(m_pPlayer);
+
 	m_pPlayer->Update(dt);
 
 	m_pRenderManager->Render();
 
+	m_pInputManager->UpdateKeyStates(dt);
 	return true;
 }
 

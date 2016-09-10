@@ -28,6 +28,9 @@
     <Filter Include="Entities">
       <UniqueIdentifier>{ceb4a389-87ae-4016-8199-2673782fe567}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{e452b820-8113-4618-98d1-aa6addc2a3fe}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
@@ -84,6 +87,9 @@
     <ClCompile Include="Game\Entities\Player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Game\AttackCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Time\XTime.h">
@@ -138,6 +144,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Game\Entities\Player.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Input\Command.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\AttackCommand.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

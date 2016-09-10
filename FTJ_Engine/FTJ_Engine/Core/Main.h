@@ -26,6 +26,7 @@ using namespace std;
 #include "Input\InputManager.h"
 
 #include "../Game/Entities/Player.h"
+#include "../Game/AttackCommand.h"
 
 class Game
 {
@@ -38,6 +39,7 @@ class Game
 	FTJ::CRenderManager*	m_pRenderManager;
 
 	CPlayer *m_pPlayer;
+	CAttackCommand* attackCommands[3];
 
 	XTime*				xTime;
 
@@ -48,6 +50,7 @@ class Game
 	XMMATRIX viewT, viewRot;
 	float angleY = -0.314f;
 	float angleX = 0.f;
+
 public:
 
 	Game(HINSTANCE hinst, WNDPROC proc);
