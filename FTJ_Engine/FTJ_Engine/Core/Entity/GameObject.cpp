@@ -13,7 +13,7 @@ namespace FTJ
 	}
 	CGameObject::~CGameObject()
 	{
-		SetMesh(nullptr, false);
+		//SetMesh(nullptr, false);
 	}
 
 	void CGameObject::Destroy()

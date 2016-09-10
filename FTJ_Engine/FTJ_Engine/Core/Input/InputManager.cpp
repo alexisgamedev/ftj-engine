@@ -33,7 +33,6 @@ namespace FTJ
 		// clear all the keys and mouse info
 		ZeroMemory(&m_Keys[0], 256 * sizeof(tKey));
 		ZeroMemory(&m_tMouse, sizeof(m_tMouse));
-		m_bAnyKeyEnabled = false;
 	}
 	//--------------------------------------------------------------------------------
 	CInputManager::~CInputManager() {}
@@ -180,26 +179,12 @@ namespace FTJ
 	void CInputManager::KeyDown(const unsigned char VKcode) {
 		if (m_Keys[VKcode].nKeyState == KEY_CLEAR || m_Keys[VKcode].nKeyState == KEY_UP)
 			m_Keys[VKcode].nKeyState = KEY_PRESS;
-
-		if (m_bAnyKeyEnabled) {
-			if (m_LastKeyState.nKeyState != KEY_PRESS || m_ucLastKeyCode != VKcode) {
-				m_LastKeyState.nKeyState = KEY_PRESS;
-				m_ucLastKeyCode = VKcode;
-			}
-		}
 	}
 	//--------------------------------------------------------------------------------
 	void CInputManager::KeyUp(unsigned char VKcode) {
 		if (m_Keys[VKcode].nKeyState > KEY_CLEAR) {
 			m_Keys[VKcode].nKeyState = KEY_RELEASE;
 			m_Keys[VKcode].fHeldDuration = 0.f;
-		}
-
-		if (m_bAnyKeyEnabled) {
-			if (m_LastKeyState.nKeyState == KEY_CLEAR) {
-				m_LastKeyState.nKeyState = KEY_UP;
-				m_ucLastKeyCode = VKcode;
-			}
 		}
 	}
 	//--------------------------------------------------------------------------------
@@ -277,9 +262,6 @@ namespace FTJ
 		}
 		case WM_KEYUP: {
 			KeyUp(unsigned char(wParam & 0xFF));
-			if (m_bAnyKeyEnabled)
-				CEventManager::GetInstance()->SendEventNow(
-				new CEvent("KeyTyped", (void*)unsigned char(wParam & 0xFF)));
 			break;
 		}
 		case WM_MOUSEMOVE: {
@@ -335,35 +317,6 @@ namespace FTJ
 	void CInputManager::UpdateKeyStates(const float fDeltaTime) {
 		// any-key handling
 #if 1
-		if (m_bAnyKeyEnabled)
-		{
-			switch (m_LastKeyState.nKeyState) 
-			{
-			case KEY_PRESS:
-			{
-				CEventManager::GetInstance()->SendEventNow(
-					new CEvent("AnyKeyPressed", (void*)unsigned char(m_ucLastKeyCode)));
-				m_LastKeyState.nKeyState = KEY_DOWN;
-				m_LastKeyState.fHeldDuration = 0.f;
-				break;
-			}
-			case KEY_DOWN: {
-				m_LastKeyState.fHeldDuration += fDeltaTime;
-				CEventManager::GetInstance()->SendEventNow(
-					new CEvent("AnyKeyDown", (void*)unsigned char(m_ucLastKeyCode)));
-
-				//EventManager()->SendEventInstant("AnyKeyDown", 
-				//	new CGeneralEventArgs2<unsigned char, float>(
-				//	m_ucLastKeyCode, m_LastKeyState.fHeldDuration));
-				break;
-			}
-			case KEY_UP: {
-				//EventManager()->SendEventInstant("AnyKeyReleased", new CGeneralEventArgs<unsigned char>(m_ucLastKeyCode));
-				m_LastKeyState.nKeyState = KEY_CLEAR;
-				break;
-			}
-			}
-		}
 
 		for (unsigned int i = 0; i < m_ActiveKeys.size(); ++i)
 		{
@@ -386,9 +339,7 @@ namespace FTJ
 					CEventManager::GetInstance()->SendEventNow(
 						new CEvent(m_ActiveKeyDownEvents[i].c_str(), &m_Keys[m_ActiveKeys[i]].fHeldDuration));
 				}
-				/*if (!m_ActiveKeyDownEvents[i].empty())
-					CEventManager()->SendEventInstant(m_ActiveKeyDownEvents[i], new CGeneralEventArgs<float>(m_Keys[m_ActiveKeys[i]].fHeldDuration));
-					*/	break;
+				break;
 			}
 			case KEY_RELEASE: {
 				m_Keys[m_ActiveKeys[i]].nKeyState = KEY_UP;
@@ -397,8 +348,6 @@ namespace FTJ
 					CEventManager::GetInstance()->SendEventNow(
 						new CEvent(m_ActiveKeyReleaseEvents[i].c_str()));
 				}
-				//if (!m_ActiveKeyReleaseEvents[i].empty())
-				//CEventManager()->SendEventInstant(m_ActiveKeyReleaseEvents[i]);
 				break;
 			}
 			}

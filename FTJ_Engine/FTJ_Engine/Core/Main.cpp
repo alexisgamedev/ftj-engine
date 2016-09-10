@@ -54,13 +54,15 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	//m_pInputManager->EnableAnyKeyTracking();
 
 	m_pInputManager->ActivateKey(' ');
-	m_pInputManager->ActivateKey('A');
 	m_pInputManager->BindKeyPressEvent(' ', "SPACEBAR_PRESS");
-	m_pInputManager->BindKeyPressEvent('A', "A_PRESS");
+	m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
+	m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
 
 	m_pPlayer = new CPlayer();
-	m_pPlayer->RegisterForEvent("A_PRESS");
 	m_pPlayer->RegisterForEvent("SPACEBAR_PRESS");
+	m_pPlayer->RegisterForEvent("SPACEBAR_RELEASE");
+	m_pPlayer->RegisterForEvent("SPACEBAR_DOWN");
+
 }
 
 //************************************************************

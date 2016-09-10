@@ -13,6 +13,6 @@ public:
 
 	virtual void	HandleEvent(const CEvent* pEvent) override;
 
-	//virtual void Update(const float _fDeltaTime) override;
+	//virtual void	Update(const float _fDeltaTime) override;
 };
 

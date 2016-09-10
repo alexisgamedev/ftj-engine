@@ -18,7 +18,6 @@ namespace FTJ
 			float			fHeldDuration;
 			unsigned int	unRefCount;
 		};
-		bool m_bAnyKeyEnabled;
 
 		tKey m_Keys[256];
 		tMouseInput m_tMouse;
@@ -67,10 +66,6 @@ namespace FTJ
 		// Note: if multiple keys were pressed between the frame the events won't match the order they were pressed.
 		void UpdateKeyStates(const float fDeltaTime);
 		inline const tMouseInput& GetMouseInput() const { return m_tMouse; }
-
-		void EnableAnyKeyTracking() { m_bAnyKeyEnabled = true; }
-		void DisableAnyKeyTracking() { m_bAnyKeyEnabled = false; }
-		bool GetAnyKeyTrackingEnabled()const { return m_bAnyKeyEnabled; }
 
 		// used for when losing window focus
 		void ResetInput();
