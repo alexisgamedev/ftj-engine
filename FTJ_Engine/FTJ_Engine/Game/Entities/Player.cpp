@@ -70,6 +70,8 @@ void CPlayer::Attack(CAttackCommand* _command)
 		if (comboString == Combos[i])
 		{
 			Console::Log(ComboNames[i]);
+			while (! m_AttackSequence.empty())
+				m_AttackSequence.pop();
 			return;
 		}
 	}
