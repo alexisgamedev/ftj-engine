@@ -17,7 +17,7 @@ namespace FTJ
 
 		virtual void Update(const float _deltaTime) = 0;
 
-		virtual std::string GetComponentType() const;
+		virtual const char* GetComponentType() const;
 
 		void Enable();
 		void Disable();

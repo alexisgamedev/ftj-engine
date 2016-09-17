@@ -11,6 +11,6 @@ CAttackCommand::~CAttackCommand(){}
 
 /*virtual*/ void CAttackCommand::Execute(CPlayer* _player) /*override*/
 {
-	//Build Sequence
-	_player->Attack(this);
+	//Por hacer:
+	//llamar a la funcion Attack del player recibido
 }

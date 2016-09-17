@@ -7,8 +7,6 @@
 #include "Main.h"
 #include "FTJ_Console.h"
 
-#include "Render\RenderComponent.h"
-
 
 using namespace FTJ;
 
@@ -54,23 +52,16 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	m_pEventManager->Initialize();
 
 	m_pInputManager = CInputManager::GetInstance();
-	//m_pInputManager->EnableAnyKeyTracking();
 
 	m_pInputManager->ActivateKey('J');
 	m_pInputManager->ActivateKey('K');
 	m_pInputManager->ActivateKey('L');
 
-	//m_pInputManager->ActivateKey(' ');
-	//m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
-	//m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
-
-	m_pPlayer = new CPlayer(&m_EntityManager);
+	m_pPlayer = new CPlayer();
 
 	attackCommands[0] = new CAttackCommand('J');
 	attackCommands[1] = new CAttackCommand('K');
 	attackCommands[2] = new CAttackCommand('L');
-
-	CGameObject* objeto = new CGameObject(&m_EntityManager);
 }
 
 //************************************************************
@@ -104,7 +95,7 @@ bool Game::Run()
 	if (CInputManager::GetInstance()->GetKeyPress('L'))
 		attackCommands[2]->Execute(m_pPlayer);
 
-	m_EntityManager.Update(dt);
+	m_pPlayer->Update(dt);
 
 	m_pRenderManager->Render();
 
@@ -118,6 +109,7 @@ bool Game::Run()
 
 bool Game::ShutDown()
 {
+	delete []attackCommands;
 	delete m_pPlayer;
 
 	CInputManager::DestroyInstance();

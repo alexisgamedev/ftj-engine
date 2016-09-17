@@ -84,6 +84,7 @@
     <ClCompile Include="Core\Asset\TinyXML\tinyxmlparser.cpp" />
     <ClCompile Include="Core\Entity\EntityManager.cpp" />
     <ClCompile Include="Core\Entity\GameObject.cpp" />
+    <ClCompile Include="Core\Entity\IBehavior.cpp" />
     <ClCompile Include="Core\Entity\IComponent.cpp" />
     <ClCompile Include="Core\Entity\IEntity.cpp" />
     <ClCompile Include="Core\Events\Event.cpp" />
@@ -106,6 +107,7 @@
     <ClInclude Include="Core\Asset\TinyXML\tinyxml.h" />
     <ClInclude Include="Core\Entity\EntityManager.h" />
     <ClInclude Include="Core\Entity\GameObject.h" />
+    <ClInclude Include="Core\Entity\IBehavior.h" />
     <ClInclude Include="Core\Entity\IComponent.h" />
     <ClInclude Include="Core\Entity\IEntity.h" />
     <ClInclude Include="Core\Events\Event.h" />

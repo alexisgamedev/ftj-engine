@@ -36,8 +36,9 @@ namespace FTJ
 		void ScrollUp() { ++m_tMouse.m_nScrollPos; }
 		void ScrollDown() { m_tMouse.m_nScrollPos--; }
 
+		//Por Hacer:
+		//Declarar unica instancia
 
-		static CInputManager* s_pInstance;
 		CInputManager();
 		~CInputManager();
 		CInputManager(const CInputManager &);

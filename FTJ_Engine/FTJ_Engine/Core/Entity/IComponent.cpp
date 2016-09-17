@@ -1,6 +1,8 @@
 #include "IComponent.h"
 #include "GameObject.h"
 
+#include <typeinfo.h>
+
 #define OEAddComponent(gObj, T) gObj->AddComponent(T, typeid(*T).name())
 
 namespace FTJ 
@@ -12,9 +14,12 @@ namespace FTJ
 		OEAddComponent(m_pGameObject, this);
 	}
 
-
 	IComponent::~IComponent()
 	{
 	}
 
+	/*virtual*/ const char* IComponent::GetComponentType() const
+	{
+		return typeid(*this).name();
+	}
 }

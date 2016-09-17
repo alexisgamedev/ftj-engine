@@ -105,6 +105,9 @@
     <ClCompile Include="Core\Asset\AssetManager.cpp">
       <Filter>Render\RenderAssets</Filter>
     </ClCompile>
+    <ClCompile Include="Core\Entity\IBehavior.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Time\XTime.h">
@@ -175,6 +178,9 @@
     </ClInclude>
     <ClInclude Include="Core\Render\Camera.h">
       <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Entity\IBehavior.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
