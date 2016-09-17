@@ -28,6 +28,8 @@ using namespace std;
 #include "../Game/Entities/Player.h"
 #include "../Game/AttackCommand.h"
 
+#include "Entity\EntityManager.h"
+
 class Game
 {
 	HINSTANCE			application;
@@ -37,6 +39,8 @@ class Game
 	FTJ::CInputManager*		m_pInputManager;
 	FTJ::CEventManager*		m_pEventManager;
 	FTJ::CRenderManager*	m_pRenderManager;
+
+	FTJ::CEntityManager		m_EntityManager;
 
 	CPlayer *m_pPlayer;
 	CAttackCommand* attackCommands[3];

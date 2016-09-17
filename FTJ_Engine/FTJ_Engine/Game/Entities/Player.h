@@ -6,8 +6,9 @@
 //#include <vector>
 #include <string>
 
-using namespace FTJ;
+class FTJ::CEntityManager;
 
+using namespace FTJ;
 class CAttackCommand;
 
 class CPlayer : public FTJ::CGameObject, public FTJ::CListener
@@ -19,7 +20,7 @@ class CPlayer : public FTJ::CGameObject, public FTJ::CListener
 	std::string comboString;
 
 public:
-	CPlayer();
+	CPlayer(FTJ::CEntityManager* _em);
 	~CPlayer();
 
 	virtual void	HandleEvent(const CEvent* pEvent) override;

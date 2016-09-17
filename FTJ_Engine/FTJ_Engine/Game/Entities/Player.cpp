@@ -11,7 +11,7 @@
 char* Combos[] = { "JJJ", "KKL", "JKLL", "JKLJKK" };
 char* ComboNames[] = { "UPPER_CUT!", "WHEEL_KICK!", "KIKOKEN!!", "HADOKEN!!!" };
 
-CPlayer::CPlayer() : CListener(this)
+CPlayer::CPlayer(FTJ::CEntityManager* _em) : CGameObject(_em), CListener(this)
 {
 	attackTimer = 0.f;
 }

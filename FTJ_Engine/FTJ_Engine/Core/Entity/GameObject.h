@@ -1,51 +1,56 @@
 #pragma once
 #include "IEntity.h"
-#include <string>
 
-//class CObjectManager;
+#include <string>
+#include <unordered_map>
+#include <typeinfo.h>
+
+//--------------------------------------------------------------------------------
+
 
 namespace FTJ
 {
-	class CMesh;
-	class Texture;
-
-	struct RenderData
-	{
-		CMesh* m_pMesh = nullptr;
-		Texture* m_pTexture = nullptr;
-		bool bIsVisible;
-	};
+	#define OEGetComponent(gObj, T) reinterpret_cast<T*>(gObj->GetComponent(typeid(T).name()))
+	class IComponent;
 
 	class CGameObject : public IEntity
 	{
-	protected:
-		RenderData m_tRenderData;
+		friend class CEntityManager;
 
 		bool bToDestroy;
-	public:
-		CGameObject(std::string _meshName = "");
 		~CGameObject();
+	protected:
+
+		CEntityManager* m_pEntityManager;
+		std::unordered_map<std::string, IComponent*> m_mComponents;
+
+	public:
+		CGameObject(CEntityManager* _em);
+
 		void Destroy();
 
-		//Rendering
-		void SetMesh(std::string _meshName, bool _bShow = true);
-		void SetTexture(std::wstring _textureName);
+		//COMPONENTS
+		bool AddComponent(IComponent* componentType, std::string key);
+		bool RemoveComponent(std::string componentName);
+		IComponent* GetComponent(std::string componentName) const;
 
-		CMesh* GetMesh() const { return m_tRenderData.m_pMesh; }
-		Texture* GetTexture() const { return m_tRenderData.m_pTexture; }
+		template <typename T>
+		T* FindComponentOfType()
+		{
+			auto iter = components.begin();
+			for (; iter != components.end(); ++iter)
+			{
+				T* p = dynamic_cast<T*>(iter->second);
+				if (p)
+					return p;
+			}
+			return nullptr;
+		}
+		//END COMPS
 
-		void ShowMesh();
-		void HideMesh();
-
-		bool IsVisible() const { return m_tRenderData.bIsVisible; }
-
-		//Physics
-		//void AddRigidbody(btCollisionShape* _pShape, bool _bDynamic = true);
-		//void UpdateTransformBasedOnRigidBody();
-
-		//Object
 		virtual void Update(const float _fDeltaTime);
-		//friend bool ToDestroy(CObjectManager* _om, CGameObject* obj);
+
+		//friend bool ToDestroy(CEntityManager* _om, CGameObject* obj);
 	};
 
 }

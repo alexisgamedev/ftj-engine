@@ -19,6 +19,8 @@ namespace FTJ
 	class IEntity
 	{
 	protected:
+		unsigned int m_EntityID;
+
 		XMVECTOR m_v3Scale;
 		XMMATRIX m_Transform;//stores position
 

@@ -7,6 +7,8 @@
 
 //MODEL RELATED
 #include "../Entity/GameObject.h"
+#include "../Render/RenderComponent.h"
+
 #include "Mesh.h"
 
 namespace FTJ
@@ -241,10 +243,10 @@ namespace FTJ
 			CMesh* pMesh = m_vRenderableObjects[i]->GetMesh();
 			Texture* pTexture = m_vRenderableObjects[i]->GetTexture();
 
-			if (pMesh && m_vRenderableObjects[i]->IsVisible())
+			if (pMesh && m_vRenderableObjects[i]->IsEnabled() )
 			{
 				m_Camera.GetSceneBuffer()->worldMatrix
-					= m_vRenderableObjects[i]->CalculateWorldMatrix();
+					= m_vRenderableObjects[i]->GetGameObject()->CalculateWorldMatrix();
 
 				//PS DATA
 				context->PSSetShaderResources(0, 1, &pTexture->m_pSRV);
@@ -258,11 +260,11 @@ namespace FTJ
 		swapchain->Present(0, 0);
 	}
 
-	void CRenderManager::RegisterRenderableObject(CGameObject* _obj)
+	void CRenderManager::RegisterRenderableObject(CRenderComponent* _obj)
 	{
 		m_vRenderableObjects.push_back(_obj);
 	}
-	void CRenderManager::UnregisterRenderableObject(CGameObject* _obj)
+	void CRenderManager::UnregisterRenderableObject(CRenderComponent* _obj)
 	{
 		//m_vRenderableObjects.erase(_obj);
 	}

@@ -7,6 +7,8 @@
 #include "Main.h"
 #include "FTJ_Console.h"
 
+#include "Render\RenderComponent.h"
+
 
 using namespace FTJ;
 
@@ -62,11 +64,13 @@ Game::Game(HINSTANCE hinst, WNDPROC proc)
 	//m_pInputManager->BindKeyDownEvent(' ', "SPACEBAR_DOWN");
 	//m_pInputManager->BindKeyReleaseEvent(' ', "SPACEBAR_RELEASE");
 
-	m_pPlayer = new CPlayer();
+	m_pPlayer = new CPlayer(&m_EntityManager);
 
 	attackCommands[0] = new CAttackCommand('J');
 	attackCommands[1] = new CAttackCommand('K');
 	attackCommands[2] = new CAttackCommand('L');
+
+	CGameObject* objeto = new CGameObject(&m_EntityManager);
 }
 
 //************************************************************
@@ -100,7 +104,7 @@ bool Game::Run()
 	if (CInputManager::GetInstance()->GetKeyPress('L'))
 		attackCommands[2]->Execute(m_pPlayer);
 
-	m_pPlayer->Update(dt);
+	m_EntityManager.Update(dt);
 
 	m_pRenderManager->Render();
 

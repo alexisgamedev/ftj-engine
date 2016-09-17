@@ -17,7 +17,8 @@ namespace FTJ
 	class CAssetManager;
 	class CMesh;
 	class Texture;
-	class CGameObject;
+
+	class CRenderComponent;
 
 	class CRenderManager
 	{
@@ -55,7 +56,7 @@ namespace FTJ
 		};
 		LIGHT_BUFFER_PS sceneToPS;
 
-		std::vector<CGameObject*>		m_vRenderableObjects;
+		std::vector<CRenderComponent*>		m_vRenderableObjects;
 	public:
 
 		static CRenderManager* GetInstance();
@@ -64,8 +65,8 @@ namespace FTJ
 		void Terminate();
 
 		void Render();
-		void RegisterRenderableObject(CGameObject* _obj);
-		void UnregisterRenderableObject(CGameObject* _obj);
+		void RegisterRenderableObject(CRenderComponent* _obj);
+		void UnregisterRenderableObject(CRenderComponent* _obj);
 
 
 		CMesh* FindMesh(std::string _meshName);
