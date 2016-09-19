@@ -30,7 +30,7 @@ using namespace std;
 
 #include "Entity\EntityManager.h"
 
-class Game
+class CGame
 {
 	HINSTANCE			application;
 	WNDPROC				appWndProc;
@@ -57,7 +57,7 @@ class Game
 
 public:
 
-	Game(HINSTANCE hinst, WNDPROC proc);
+	CGame(HINSTANCE hinst, WNDPROC proc);
 	bool Run();
 	bool ShutDown();
 };

@@ -38,6 +38,7 @@ namespace FTJ
 
 		//Por Hacer:
 		//Declarar unica instancia
+		static CInputManager* s_pInstance;
 
 		CInputManager();
 		~CInputManager();

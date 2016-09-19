@@ -7,36 +7,26 @@
 
 namespace FTJ
 {
-#pragma region PARTE1_SINGLETON
-
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//declarar la instancia de la clase
-
+	CInputManager* CInputManager::s_pInstance = 0;
 	//--------------------------------------------------------------------------------
-	
-	//Por Hacer:
-	//Retornar instancia, de NO haber una imprimir mensaje propuesto
-	CInputManager*  CInputManager::GetInstance() 
-	{
-		bool nohayInstancia = true;
-		if (nohayInstancia)
-		{
+	CInputManager*  CInputManager::GetInstance() {
+		if (!s_pInstance) {
 			Console::Log("call to CInputManager::GetInstance() before being CreateInstance()");
 			assert(0); // 
 		}
-		return 0;
+		return s_pInstance;
 	}
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//De NO haber una instancia, crearla
 	void CInputManager::CreateInstance() {
+		if (!s_pInstance)
+			s_pInstance = new CInputManager();
 	}
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//De haber una instancia, destruirla y asignar el puntero a NULL
 	void CInputManager::DestroyInstance() {
-
+		if (s_pInstance)
+			delete s_pInstance;
+		s_pInstance = NULL;
 	}
 	//--------------------------------------------------------------------------------
 	CInputManager::CInputManager() {
@@ -47,18 +37,10 @@ namespace FTJ
 	//--------------------------------------------------------------------------------
 	CInputManager::~CInputManager() {}
 	//--------------------------------------------------------------------------------
-	
-#pragma endregion
-	
-#pragma region PARTE2_ACTIVACION_DE_TECLAS
-
-	void CInputManager::ActivateKey(const unsigned char VKcode) 
-	{
-		if (m_Keys[VKcode].unRefCount == 0) 
-		{
-			// Por hacer: 
-			//agregar como parte del vector de Teclas Activas - m_ActiveKeys
-			
+	void CInputManager::ActivateKey(const unsigned char VKcode) {
+		if (m_Keys[VKcode].unRefCount == 0) {
+			// create a key and associated events
+			m_ActiveKeys.push_back(VKcode);
 			EVENTID emptyName;
 			emptyName.clear();
 			m_ActiveKeyPressEvents.push_back(emptyName);
@@ -93,11 +75,6 @@ namespace FTJ
 			}
 		}
 	}
-	
-#pragma endregion
-
-#pragma region PARTE3_KEY_BINDING
-	
 	//--------------------------------------------------------------------------------
 	EVENTID CInputManager::BindKeyEvent(const unsigned char VKcode, eKeyStates keyState, EVENTID EventToThrow) {
 		assert(keyState < KEY_PRESS || keyState > KEY_RELEASE);
@@ -133,23 +110,49 @@ namespace FTJ
 		return EventToThrow;
 	}
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//Muy parecido a la funcion BindKeyEvent, pero solo para los PressEent
 	EVENTID CInputManager::BindKeyPressEvent(const unsigned char VKcode, EVENTID EventToThrow) {
-		
-		return "Por Hacer: BindKeyPressEvent";
+		unsigned int unActiveKeyIndex = 0;
+		// locate proper key
+		for (; unActiveKeyIndex < m_ActiveKeys.size(); ++unActiveKeyIndex)
+			if (m_ActiveKeys[unActiveKeyIndex] == VKcode)
+				break;
+
+		if (unActiveKeyIndex == m_ActiveKeys.size())
+			ActivateKey(VKcode);
+
+		if (m_ActiveKeyPressEvents[unActiveKeyIndex].empty())
+			m_ActiveKeyPressEvents[unActiveKeyIndex] = EventToThrow;
+		return m_ActiveKeyPressEvents[unActiveKeyIndex];
 	}
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//Muy parecido a la funcion BindKeyEvent, pero solo para los DownEvent
 	EVENTID CInputManager::BindKeyDownEvent(const unsigned char VKcode, EVENTID EventToThrow) {
-		return "Por Hacer: BindKeyDownEvent";
+		unsigned int unActiveKeyIndex = 0;
+		// locate proper key
+		for (; unActiveKeyIndex < m_ActiveKeys.size(); ++unActiveKeyIndex)
+			if (m_ActiveKeys[unActiveKeyIndex] == VKcode)
+				break;
+
+		if (unActiveKeyIndex == m_ActiveKeys.size())
+			ActivateKey(VKcode);
+
+		if (m_ActiveKeyDownEvents[unActiveKeyIndex].empty())
+			m_ActiveKeyDownEvents[unActiveKeyIndex] = EventToThrow;
+		return m_ActiveKeyDownEvents[unActiveKeyIndex];
 	}
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//Muy parecido a la funcion BindKeyEvent, pero solo para los ReleaseEvent
 	EVENTID CInputManager::BindKeyReleaseEvent(const unsigned char VKcode, EVENTID EventToThrow) {
-		return "Por Hacer: BindKeyReleaseEvent";
+		unsigned int unActiveKeyIndex = 0;
+		// locate proper key
+		for (; unActiveKeyIndex < m_ActiveKeys.size(); unActiveKeyIndex++)
+			if (m_ActiveKeys[unActiveKeyIndex] == VKcode)
+				break;
+
+		if (unActiveKeyIndex == m_ActiveKeys.size())
+			ActivateKey(VKcode);
+
+		if (m_ActiveKeyReleaseEvents[unActiveKeyIndex].empty())
+			m_ActiveKeyReleaseEvents[unActiveKeyIndex] = EventToThrow;
+		return m_ActiveKeyReleaseEvents[unActiveKeyIndex];
 	}
 	//--------------------------------------------------------------------------------
 	void CInputManager::UnBindKeyEvent(const unsigned char VKcode, eKeyStates keyState) {
@@ -173,9 +176,6 @@ namespace FTJ
 			}
 	}
 	//--------------------------------------------------------------------------------
-	
-#pragma endregion
-	
 	void CInputManager::KeyDown(const unsigned char VKcode) {
 		if (m_Keys[VKcode].nKeyState == KEY_CLEAR || m_Keys[VKcode].nKeyState == KEY_UP)
 			m_Keys[VKcode].nKeyState = KEY_PRESS;
@@ -188,46 +188,35 @@ namespace FTJ
 		}
 	}
 	//--------------------------------------------------------------------------------
-	bool CInputManager::HandleWindowMessages(const UINT uMsg, const WPARAM wParam, const LPARAM lParam) 
-	{
-
-		switch (uMsg) 
-		{
-#pragma region PARTE5_MOUSEEVENTS
+	bool CInputManager::HandleWindowMessages(const UINT uMsg, const WPARAM wParam, const LPARAM lParam) {
+		switch (uMsg) {
 			// left mouse button
 		case WM_LBUTTONDOWN: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyDown(VK_LBUTTON);
 			break;
 		}
 		case WM_LBUTTONUP: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyUp(VK_LBUTTON);
 			break;
 		}
-			// right mouse button
+						   // right mouse button
 		case WM_RBUTTONDOWN: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyDown(VK_RBUTTON);
 			break;
 		}
 		case WM_RBUTTONUP: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyUp(VK_RBUTTON);
 			break;
 		}
-			// middle mouse button
+						   // middle mouse button
 		case WM_MBUTTONDOWN: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyDown(VK_MBUTTON);
 			break;
 		}
 		case WM_MBUTTONUP: {
-			//Por Hacer:
-			//Modificar estado de la tecla/boton
+			KeyUp(VK_MBUTTON);
 			break;
 		}
-#pragma endregion
 						   // X mouse button
 		case WM_XBUTTONDOWN:
 		{
@@ -324,48 +313,50 @@ namespace FTJ
 			KeyUp(m_ActiveKeys[i]);
 		}
 	}
-	
-#pragma region PARTE4_KEYEVENTS_&_MOUSE
 	//--------------------------------------------------------------------------------
-	//Por Hacer:
-	//Enviar eventos correspondientes al estado de la tecla
 	void CInputManager::UpdateKeyStates(const float fDeltaTime) {
 		// any-key handling
+#if 1
 
 		for (unsigned int i = 0; i < m_ActiveKeys.size(); ++i)
 		{
 			tKey& key = m_Keys[m_ActiveKeys[i]];
 			switch (key.nKeyState)
 			{
-			case KEY_PRESS: 
-			{
- 				m_Keys[m_ActiveKeys[i]].nKeyState = KEY_DOWN;
-				//Por Hacer:
-				//Enviar evento KeyPress
-
+			case KEY_PRESS: {
+				m_Keys[m_ActiveKeys[i]].nKeyState = KEY_DOWN;
+				if (!m_ActiveKeyPressEvents[i].empty())
+				{
+					CEventManager::GetInstance()->SendEventNow(
+						new CEvent(m_ActiveKeyPressEvents[i].c_str()));
+				}
 				break;
 			}
 			case KEY_DOWN: {
 				m_Keys[m_ActiveKeys[i]].fHeldDuration += fDeltaTime;
-				//Por Hacer:
-				//Enviar evento KeyDown
-
+				if (!m_ActiveKeyDownEvents[i].empty())
+				{
+					CEventManager::GetInstance()->SendEventNow(
+						new CEvent(m_ActiveKeyDownEvents[i].c_str(), &m_Keys[m_ActiveKeys[i]].fHeldDuration));
+				}
 				break;
 			}
 			case KEY_RELEASE: {
 				m_Keys[m_ActiveKeys[i]].nKeyState = KEY_UP;
-				//Por Hacer:
-				//Enviar evento KeyRelease
+				if (!m_ActiveKeyReleaseEvents[i].empty())
+				{
+					CEventManager::GetInstance()->SendEventNow(
+						new CEvent(m_ActiveKeyReleaseEvents[i].c_str()));
+				}
 				break;
 			}
 			}
 		}
-		//Por Hacer:
-		//Actualizar posicion del mouse
-
+#endif
+		// update mouse position as well
+		m_tMouse.prevX = m_tMouse.x;
+		m_tMouse.prevY = m_tMouse.y;
 	}
-#pragma endregion
-
 	//--------------------------------------------------------------------------------
 	const CInputManager::eKeyStates CInputManager::GetKeyState(const unsigned char VKcode) const {
 		return m_Keys[VKcode].nKeyState;
