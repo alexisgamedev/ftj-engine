@@ -1,6 +1,7 @@
 #pragma once
 #include "IEntity.h"
 
+#include <vector>
 #include <string>
 #include <unordered_map>
 #include <typeinfo.h>
@@ -12,21 +13,29 @@ namespace FTJ
 {
 	#define OEGetComponent(gObj, T) reinterpret_cast<T*>(gObj->GetComponent(typeid(T).name()))
 	class IComponent;
+	class IBehavior;
+	class CTransform;
 
 	class CGameObject : public IEntity
 	{
 		friend class CEntityManager;
 
+		bool bIsActive;
 		bool bToDestroy;
-		~CGameObject();
-	protected:
 
 		CEntityManager* m_pEntityManager;
 		std::unordered_map<std::string, IComponent*> m_mComponents;
+		std::vector<IBehavior*> m_vBehaviors;
+
+		//basic components references
+		CTransform* m_pTransform;
+
+		~CGameObject();
+		CGameObject(CEntityManager* _em);
 
 	public:
-		CGameObject(CEntityManager* _em);
 		void Destroy();
+		void SetActive(bool _b);
 
 		//COMPONENTS
 		bool AddComponent(IComponent* componentType, std::string key);
@@ -47,7 +56,9 @@ namespace FTJ
 		}
 		//END COMPS
 
-		virtual void Update(const float _fDeltaTime);
+		//behaviors
+		void StartBehaviors();
+		virtual void UpdateBehaviors(const float _fDeltaTime);
 
 		//friend bool ToDestroy(CEntityManager* _om, CGameObject* obj);
 	};

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef FTJ_CONSOLE
+#define FTJ_CONSOLE
 
 #include <Windows.h>
 #include <iostream>
@@ -74,3 +75,4 @@ namespace FTJ
 		}
 	};
 }
+#endif

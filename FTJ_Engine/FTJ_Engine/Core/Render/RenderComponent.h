@@ -20,8 +20,6 @@ namespace FTJ
 		CRenderComponent(CGameObject* _gameObject);
 		~CRenderComponent();
 
-		virtual void Update(const float _deltaTime) override;
-
 		//Rendering
 		void SetMesh(std::string _meshName);
 		void SetTexture(std::wstring _textureName);

@@ -16,11 +16,6 @@ namespace FTJ
 	{
 	}
 
-	/*virtual*/ void CRenderComponent::Update(const float _deltaTime) /*override*/
-	{
-
-	}
-
 	void CRenderComponent::SetMesh(std::string _meshName)
 	{
 		FTJ::CMesh* _mesh = CRenderManager::GetInstance()->FindMesh(_meshName);

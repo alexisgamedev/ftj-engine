@@ -3,10 +3,9 @@
 
 namespace FTJ
 {
-
 	class IBehavior : public IComponent
 	{
-		//Transform *transform;
+		friend class CGameObject;
 
 		//EntityManager
 		virtual void Start(){};

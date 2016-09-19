@@ -116,13 +116,13 @@ namespace FTJ
 		threadData.mutex = &mutex;
 
 		filePath = MODEL_PATH;
-		for (size_t i = 0; i < meshAmount; i++)
+		for (int i = 0; i < meshAmount; i++)
 		{
 			threadData.path = (filePath + modelNames[i]).c_str();
 			threads.push_back(thread(LoadMeshAsync, &threadData));
 		}
 
-		for (size_t i = 0; i < meshAmount; i++)
+		for (int i = 0; i < meshAmount; i++)
 		{
 			if (threads[i].joinable())
 				threads[i].join();

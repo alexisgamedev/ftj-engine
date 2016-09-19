@@ -15,8 +15,6 @@ namespace FTJ
 		IComponent(CGameObject* _pGameObject);
 		virtual ~IComponent();
 
-		virtual void Update(const float _deltaTime) = 0;
-
 		virtual const char* GetComponentType() const;
 
 		void Enable();

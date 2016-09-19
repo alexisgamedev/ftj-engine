@@ -1,26 +1,24 @@
 #pragma once
-#include "../Entity/IEntity.h"
+#include "../Entity/IComponent.h"
+#include "FTJ_ShaderDefinitions.h"
+
+#include <DirectXMath.h>
 
 using namespace DirectX;
 
-struct SCENE_BUFFER
+namespace FTJ
 {
-	XMMATRIX viewMatrix;
-	XMMATRIX projMatrix;
-	XMMATRIX worldMatrix;
-};
+	class CCamera : public FTJ::IComponent
+	{
+	 	ShaderDefinitions::SCENE_BUFFER m_MVP;
 
-class CCamera : public FTJ::IEntity
-{
-	SCENE_BUFFER m_MVP;
+	public:
+		CCamera(CGameObject* _owner);
+		~CCamera();
 
-public:
-	CCamera();
-	~CCamera();
+		void CalculateMVP(XMMATRIX& _rotation, XMMATRIX& _translation);
+		void CalculateMVP();
 
-	void CalculateMVP(XMMATRIX& _rotation, XMMATRIX& _translation);
-	void CalculateMVP();
-
-	SCENE_BUFFER* GetSceneBuffer() { return &m_MVP; }
-};
-
+		ShaderDefinitions::SCENE_BUFFER* GetSceneBuffer() { return &m_MVP; }
+	};
+}

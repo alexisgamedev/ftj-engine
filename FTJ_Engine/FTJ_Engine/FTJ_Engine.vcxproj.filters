@@ -40,6 +40,9 @@
     <Filter Include="Entities\Components">
       <UniqueIdentifier>{1f102333-bb33-40f6-bf81-5ffa969ceb99}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GameScene">
+      <UniqueIdentifier>{2463c580-50c6-480e-aa81-4018f9805f85}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
@@ -111,6 +114,12 @@
     <ClCompile Include="Core\Render\Camera.cpp">
       <Filter>Render</Filter>
     </ClCompile>
+    <ClCompile Include="Core\Entity\Transform.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GameScenes\IGameScene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Time\XTime.h">
@@ -178,6 +187,15 @@
     </ClInclude>
     <ClInclude Include="Core\Entity\IBehavior.h">
       <Filter>Entities\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Entity\Transform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GameScenes\IGameScene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\FTJ_ShaderDefinitions.h">
+      <Filter>Render</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

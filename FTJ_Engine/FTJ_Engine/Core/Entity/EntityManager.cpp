@@ -1,6 +1,9 @@
 #include "EntityManager.h"
 #include "GameObject.h"
 
+#include "Transform.h"
+#include "../Render/Camera.h"
+
 namespace FTJ
 {
 
@@ -17,11 +20,12 @@ namespace FTJ
 		int nObjects = m_vGameObjects.size();
 		for (size_t i = 0; i < nObjects; i++)
 		{
-			m_vGameObjects[i]->Update(_deltaTime);
+			m_vGameObjects[i]->UpdateBehaviors(_deltaTime);
 		}
+
 	}
 
-	void CEntityManager::CleanEntities()
+	void CEntityManager::DestroyGameObjects()
 	{
 		int nObjects = m_vGameObjects.size();
 		for (size_t i = 0; i < nObjects; i++)
@@ -30,8 +34,28 @@ namespace FTJ
 			{
 				delete m_vGameObjects[i];
 				m_vGameObjects[i] = NULL;
+
+				lastDestroyedIndex = i;
 			}
 		}
 	}
 
+	CGameObject* CEntityManager::Create_EmptyGameObject()
+	{
+		CGameObject* object = new CGameObject(this);
+		
+		//add transform
+		new CTransform(object);
+
+		return object;
+	}
+
+	CGameObject* CEntityManager::Create_CameraGameObject()
+	{
+		CGameObject* object = Create_EmptyGameObject();
+
+		CCamera *camera = new CCamera(object);
+
+		return object;
+	}
 }

@@ -22,4 +22,13 @@ namespace FTJ
 	{
 		return typeid(*this).name();
 	}
+
+	void IComponent::Enable()
+	{
+		this->isEnabled = true;
+	}
+	void IComponent::Disable()
+	{
+		this->isEnabled = false;
+	}
 }

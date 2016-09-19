@@ -81,7 +81,7 @@ bool CGame::Run()
 	m_EntityManager.Update(dt);
 
 	m_pInputManager->UpdateKeyStates(dt);
-	m_pRenderManager->Render();
+	//m_pRenderManager->Render();
 	return true;
 }
 

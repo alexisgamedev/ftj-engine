@@ -1,6 +1,6 @@
 #pragma once
-#include "Camera.h"
 
+#include <unordered_map>
 #include <vector>
 #include <cstring>
 
@@ -14,11 +14,29 @@ typedef unsigned int uint;
 
 namespace FTJ
 {
+	//assets
 	class CAssetManager;
 	class CMesh;
 	class Texture;
 
+	//components
 	class CRenderComponent;
+	class CCamera;
+
+	//scene
+	class IGameScene;
+
+	struct TRenderScene
+	{
+		//skybox*	skybox;
+		//std::vector<CRenderComponent*>	m_vBackgroundNodes;
+		std::vector<CRenderComponent*>		m_vPlayableNodes;
+		std::vector<CRenderComponent*>		m_vPostProcessNodes;
+		std::vector<CRenderComponent*>		m_vHUDNodes;
+
+		CCamera* m_pMainCamera;
+		//PxVec4  v4BackBufferColor;
+	};
 
 	class CRenderManager
 	{
@@ -29,7 +47,7 @@ namespace FTJ
 		~CRenderManager();
 
 		CAssetManager*				m_pAssetManager;
-		CCamera						m_Camera;
+		CCamera*						m_pCamera;
 
 		ID3D11Device*					device;
 		ID3D11DeviceContext*			context;
@@ -56,7 +74,9 @@ namespace FTJ
 		};
 		LIGHT_BUFFER_PS sceneToPS;
 
-		std::vector<CRenderComponent*>		m_vRenderableObjects;
+		//std::vector<CRenderComponent*>		m_vRenderableObjects;
+		std::unordered_map<IGameScene*,TRenderScene>	m_mRenderableScenes;
+
 	public:
 
 		static CRenderManager* GetInstance();
@@ -64,7 +84,7 @@ namespace FTJ
 		void Initialize(HWND hWnd, int _windowWidth, int _windowHeight);
 		void Terminate();
 
-		void Render();
+		void Render(IGameScene* _sceneToRender);
 		void RegisterRenderableObject(CRenderComponent* _obj);
 		void UnregisterRenderableObject(CRenderComponent* _obj);
 
@@ -72,7 +92,7 @@ namespace FTJ
 		CMesh* FindMesh(std::string _meshName);
 		Texture* FindTexture(std::wstring _textureName);
 
-		CCamera* GetCamera() { return &m_Camera; }
+		const CCamera* GetCamera() const { return m_pCamera; }
 
 	private:
 

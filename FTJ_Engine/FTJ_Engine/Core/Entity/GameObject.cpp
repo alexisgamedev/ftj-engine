@@ -2,6 +2,7 @@
 #include "../Render/FTJ_RenderManager.h"
 #include "EntityManager.h"
 #include "IComponent.h"
+#include "IBehavior.h"
 
 namespace FTJ
 {
@@ -19,18 +20,47 @@ namespace FTJ
 			delete iter->second;
 		m_mComponents.clear();
 
-		//behaviors.clear();
+		m_vBehaviors.clear();
 		//transform = nullptr;
 	}
 
+	void CGameObject::SetActive(bool _b)
+	{
+		bIsActive = _b;
+
+		auto iter = m_mComponents.begin();
+		for (; iter != m_mComponents.end(); ++iter)
+		{
+			if (_b)
+				iter->second->Enable();
+			else
+				iter->second->Disable();
+		}
+	}
 	void CGameObject::Destroy()
 	{
 		bToDestroy = true;
 	}
 
-	/*virtual*/ void CGameObject::Update(const float _fDeltaTime)
+	void CGameObject::StartBehaviors()
 	{
+		unsigned size = m_vBehaviors.size();
+		for (unsigned i = 0; i < size; i++)
+		{
+			m_vBehaviors[i]->Start();
+		}
+	}
 
+	/*virtual*/ void CGameObject::UpdateBehaviors(const float _fDeltaTime)
+	{
+		if (bIsActive == false) return;
+
+		unsigned size = m_vBehaviors.size();
+		for (unsigned i = 0; i < size; i++)
+		{
+			if (m_vBehaviors[i]->IsEnabled())
+				m_vBehaviors[i]->Update(_fDeltaTime);
+		}
 	}
 
 	//COMPONENTS
@@ -39,11 +69,11 @@ namespace FTJ
 		if (component == nullptr)
 			return false;
 
-		//Behavior* beh = dynamic_cast<Behavior*>(component);
-		//if (beh)
-		//{//is a behavior
-		//	behaviors.push_back(beh);
-		//}
+		IBehavior* beh = dynamic_cast<IBehavior*>(component);
+		if (beh)
+		{//is a behavior
+			m_vBehaviors.push_back(beh);
+		}
 
 		m_mComponents[key] = component;
 		return true;
@@ -55,20 +85,23 @@ namespace FTJ
 			return false;
 
 		m_mComponents.erase(iter);
-		//Behavior* beh = dynamic_cast<Behavior*>(iter->second);
-		//if (beh)
-		//{
-		//	//remove from behavior list too
-		//	for (auto behIter = behaviors.begin(); behIter != behaviors.end(); ++behIter)
-		//	{
-		//		if (*behIter == beh)
-		//		{
-		//			behaviors.erase(behIter);
-		//			break;
-		//		}
-		//	}
-		//}
 
+		IBehavior* beh = dynamic_cast<IBehavior*>(iter->second);
+		if (beh)
+		{
+			//remove from behavior list too
+			auto behIter = m_vBehaviors.begin();
+			for (; behIter != m_vBehaviors.end(); ++behIter)
+			{
+				if (*behIter == beh)
+				{
+					m_vBehaviors.erase(behIter);
+					break;
+				}
+			}
+		}
+
+		delete iter->second;
 		return true;
 	}
 	IComponent* CGameObject::GetComponent(std::string componentName) const

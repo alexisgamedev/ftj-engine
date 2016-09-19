@@ -1,15 +1,20 @@
 #include "FTJ_RenderManager.h"
+
+//ASSETS
 #include "../Asset/AssetManager.h"
+#include "Mesh.h"
 
 //SHADERS
 #include "..\..\Assets\Shaders\CompiledShaders\Texture_VS.csh"
 #include "..\..\Assets\Shaders\CompiledShaders\Texture_PS.csh"
 
-//MODEL RELATED
+//Entity RELATED
 #include "../Entity/GameObject.h"
 #include "../Render/RenderComponent.h"
 
-#include "Mesh.h"
+#include "../Entity/EntityManager.h"
+
+#include "Camera.h"
 
 namespace FTJ
 {
@@ -84,7 +89,7 @@ namespace FTJ
 
 		//CONSTANT BUFFER SCENE/ CAMERA
 #if 1
-		m_Camera.GetSceneBuffer()->worldMatrix = XMMatrixIdentity();
+		//m_Camera.GetSceneBuffer()->worldMatrix = XMMatrixIdentity();
 
 
 		float nearPlane = 0.1f;
@@ -95,21 +100,23 @@ namespace FTJ
 		float YScale = 1 / (tan(0.6f * FOV));
 		float XScale = YScale * aspectRatio;
 
-		m_Camera.GetSceneBuffer()->projMatrix = XMMatrixPerspectiveFovLH(FOV, aspectRatio, nearPlane, farPlane);
+		//m_Camera.GetSceneBuffer()->projMatrix = XMMatrixPerspectiveFovLH(FOV, aspectRatio, nearPlane, farPlane);
 
 		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
 		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_DYNAMIC;// D3D11_USAGE::D3D11_USAGE_DEFAULT;
 		bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;//NULL;
-		bufferDesc.ByteWidth = sizeof(SCENE_BUFFER);
+		bufferDesc.ByteWidth = sizeof(ShaderDefinitions::SCENE_BUFFER);
 		bufferDesc.StructureByteStride = 0;
 
-		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
-		pInitial.pSysMem = m_Camera.GetSceneBuffer();
-		pInitial.SysMemPitch = 0; //sizeof(SEND_TO_VRAM);
-		pInitial.SysMemSlicePitch = 0;// 1;
+		//memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
+		//pInitial.pSysMem = m_Camera.GetSceneBuffer();
+		//pInitial.SysMemPitch = 0; //sizeof(SEND_TO_VRAM);
+		//pInitial.SysMemSlicePitch = 0;// 1;
 
-		hr = device->CreateBuffer(&bufferDesc, &pInitial, &constantBufferScene);
+		hr = device->CreateBuffer(&bufferDesc, NULL, &constantBufferScene);
+
+		//hr = device->CreateBuffer(&bufferDesc, &pInitial, &constantBufferScene);
 
 		//PIXEL CBUFFER
 		sceneToPS.lightDirection.x = 0.2f;
@@ -224,7 +231,7 @@ namespace FTJ
 		device->Release();
 	}
 
-	void CRenderManager::Render()
+	void CRenderManager::Render(IGameScene* _sceneToRender)
 	{
 		float clearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
 		context->ClearRenderTargetView(RTV, clearColor);
@@ -238,15 +245,19 @@ namespace FTJ
 		context->PSSetSamplers(0, 1, &samplerState);
 		context->PSSetShader(PStexture, nullptr, 0);
 
-		for (size_t i = 0; i < m_vRenderableObjects.size(); i++)
-		{
-			CMesh* pMesh = m_vRenderableObjects[i]->GetMesh();
-			Texture* pTexture = m_vRenderableObjects[i]->GetTexture();
+		std::vector<CRenderComponent*>& m_vComponentsToRender 
+			= m_mRenderableScenes[_sceneToRender].m_vPlayableNodes;
 
-			if (pMesh && m_vRenderableObjects[i]->IsEnabled() )
+		int nCompsToRender = m_vComponentsToRender.size();
+		for (size_t i = 0; i < nCompsToRender; i++)
+		{
+			CMesh* pMesh = m_vComponentsToRender[i]->GetMesh();
+			Texture* pTexture = m_vComponentsToRender[i]->GetTexture();
+
+			if (pMesh && m_vComponentsToRender[i]->IsEnabled())
 			{
-				m_Camera.GetSceneBuffer()->worldMatrix
-					= m_vRenderableObjects[i]->GetGameObject()->CalculateWorldMatrix();
+				//m_Camera.GetSceneBuffer()->worldMatrix
+				//	= m_vRenderableObjects[i]->GetGameObject()->CalculateWorldMatrix();
 
 				//PS DATA
 				context->PSSetShaderResources(0, 1, &pTexture->m_pSRV);
@@ -262,7 +273,7 @@ namespace FTJ
 
 	void CRenderManager::RegisterRenderableObject(CRenderComponent* _obj)
 	{
-		m_vRenderableObjects.push_back(_obj);
+		//m_vRenderableObjects.push_back(_obj);
 	}
 	void CRenderManager::UnregisterRenderableObject(CRenderComponent* _obj)
 	{
@@ -283,7 +294,7 @@ namespace FTJ
 		//MATRICES CBUFFER
 		D3D11_MAPPED_SUBRESOURCE mapSub2;
 		c->Map(constantBufferScene, 0, D3D11_MAP::D3D11_MAP_WRITE_DISCARD, 0, &mapSub2);
-		memcpy(mapSub2.pData, m_Camera.GetSceneBuffer(), sizeof(SCENE_BUFFER));
+		//memcpy(mapSub2.pData, m_Camera.GetSceneBuffer(), sizeof(SCENE_BUFFER));
 		c->Unmap(constantBufferScene, 0);
 		c->VSSetConstantBuffers(1, 1, &constantBufferScene);
 

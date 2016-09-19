@@ -8,6 +8,7 @@ namespace FTJ
 	{
 		friend class CGameObject;
 
+		int lastDestroyedIndex = -1;
 		std::vector<CGameObject*> m_vGameObjects;
 
 	public:
@@ -15,7 +16,10 @@ namespace FTJ
 		~CEntityManager();
 
 		void Update(const float _deltaTime);
+		void DestroyGameObjects();
 
-		void CleanEntities();
+		CGameObject* Create_EmptyGameObject();
+		CGameObject* Create_CameraGameObject();
+
 	};
 }
