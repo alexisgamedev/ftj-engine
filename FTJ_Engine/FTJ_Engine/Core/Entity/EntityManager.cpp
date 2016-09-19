@@ -18,7 +18,7 @@ namespace FTJ
 	void CEntityManager::Update(const float _deltaTime)
 	{
 		int nObjects = m_vGameObjects.size();
-		for (size_t i = 0; i < nObjects; i++)
+		for (int i = 0; i < nObjects; i++)
 		{
 			m_vGameObjects[i]->UpdateBehaviors(_deltaTime);
 		}
@@ -28,7 +28,7 @@ namespace FTJ
 	void CEntityManager::DestroyGameObjects()
 	{
 		int nObjects = m_vGameObjects.size();
-		for (size_t i = 0; i < nObjects; i++)
+		for (int i = 0; i < nObjects; i++)
 		{
 			if (m_vGameObjects[i]->bToDestroy)
 			{

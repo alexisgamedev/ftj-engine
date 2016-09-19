@@ -8,6 +8,10 @@ namespace FTJ
 {
 	namespace ShaderDefinitions
 	{
+		enum eDepth
+		{
+			Playable, HUD
+		};
 
 		struct SCENE_BUFFER
 		{
@@ -15,6 +19,7 @@ namespace FTJ
 			XMMATRIX projMatrix;
 			XMMATRIX worldMatrix;
 		};
+
 
 	}
 }

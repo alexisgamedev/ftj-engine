@@ -1,12 +1,13 @@
 #pragma once
 
+#include "FTJ_ShaderDefinitions.h"
+
 #include <unordered_map>
 #include <vector>
 #include <cstring>
 
 #include <d3d11.h>
 #include <DirectXMath.h>
-
 using namespace DirectX;
 
 typedef unsigned int uint;
@@ -47,7 +48,8 @@ namespace FTJ
 		~CRenderManager();
 
 		CAssetManager*				m_pAssetManager;
-		CCamera*						m_pCamera;
+		//CCamera*						m_pCamera;
+		ShaderDefinitions::SCENE_BUFFER tSceneBufferData;
 
 		ID3D11Device*					device;
 		ID3D11DeviceContext*			context;
@@ -85,6 +87,8 @@ namespace FTJ
 		void Terminate();
 
 		void Render(IGameScene* _sceneToRender);
+		void AddGameScene(IGameScene* _gameScene);
+
 		void RegisterRenderableObject(CRenderComponent* _obj);
 		void UnregisterRenderableObject(CRenderComponent* _obj);
 
@@ -92,7 +96,7 @@ namespace FTJ
 		CMesh* FindMesh(std::string _meshName);
 		Texture* FindTexture(std::wstring _textureName);
 
-		const CCamera* GetCamera() const { return m_pCamera; }
+		//const CCamera* GetCamera() const { return m_pCamera; }
 
 	private:
 
