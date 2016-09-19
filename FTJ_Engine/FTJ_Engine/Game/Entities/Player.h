@@ -10,7 +10,7 @@ using namespace FTJ;
 
 class CAttackCommand;
 
-class CPlayer : public FTJ::CGameObject, public FTJ::CListener
+class CPlayer : public FTJ::CListener
 {
 	float attackTimer;
 	std::queue<CAttackCommand*> m_AttackSequence;
@@ -24,7 +24,7 @@ public:
 
 	virtual void	HandleEvent(const CEvent* pEvent) override;
 
-	virtual void	Update(const float _fDeltaTime) override;
+	virtual void	Update(const float _fDeltaTime) ;
 
 	void Attack(CAttackCommand* _command);
 };
