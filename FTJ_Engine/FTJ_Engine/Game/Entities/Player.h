@@ -6,13 +6,9 @@
 class FTJ::CEntityManager;
 
 using namespace FTJ;
-class CAttackCommand;
 
 class CPlayer : public FTJ::CListener
 {
-	//Por Hacer: 
-	//declarar variables importantes para la implementacion de Combos
-	//-Se recomienda usa una cola
 
 public:
 	CPlayer();
@@ -22,6 +18,5 @@ public:
 
 	virtual void	Update(const float _fDeltaTime);
 
-	void Attack(CAttackCommand* _command);
 };
 

@@ -37,19 +37,13 @@
     <Filter Include="Render\RenderAssets">
       <UniqueIdentifier>{6a186f0b-3000-4615-9c0e-07c7fa288ba0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Entities\Components">
+      <UniqueIdentifier>{1f102333-bb33-40f6-bf81-5ffa969ceb99}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
       <Filter>Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\Main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\Render\Camera.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\Render\Mesh.cpp">
-      <Filter>Render</Filter>
     </ClCompile>
     <ClCompile Include="Core\Asset\TinyXML\tinystr.cpp">
       <Filter>TinyXML</Filter>
@@ -72,12 +66,6 @@
     <ClCompile Include="Game\Entities\Player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Game\AttackCommand.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\Render\RenderComponent.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Core\Events\EventManager.cpp">
       <Filter>Events</Filter>
     </ClCompile>
@@ -89,9 +77,6 @@
     </ClCompile>
     <ClCompile Include="Core\Input\InputManager.cpp">
       <Filter>Input</Filter>
-    </ClCompile>
-    <ClCompile Include="Core\Entity\IComponent.cpp">
-      <Filter>Entities</Filter>
     </ClCompile>
     <ClCompile Include="Core\Entity\EntityManager.cpp">
       <Filter>Entities</Filter>
@@ -105,8 +90,26 @@
     <ClCompile Include="Core\Asset\AssetManager.cpp">
       <Filter>Render\RenderAssets</Filter>
     </ClCompile>
+    <ClCompile Include="Core\Main.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Game.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\RenderComponent.cpp">
+      <Filter>Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\Mesh.cpp">
+      <Filter>Render\RenderAssets</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Entity\IComponent.cpp">
+      <Filter>Entities\Components</Filter>
+    </ClCompile>
     <ClCompile Include="Core\Entity\IBehavior.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Entities\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\Camera.cpp">
+      <Filter>Render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -115,12 +118,6 @@
     </ClInclude>
     <ClInclude Include="Core\FTJ_Console.h">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Main.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Render\Mesh.h">
-      <Filter>Render</Filter>
     </ClInclude>
     <ClInclude Include="Core\Asset\TinyXML\tinystr.h">
       <Filter>TinyXML</Filter>
@@ -140,12 +137,6 @@
     <ClInclude Include="Game\Entities\Player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Core\Input\Command.h">
-      <Filter>Input</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\AttackCommand.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Core\Events\Event.h">
       <Filter>Events</Filter>
     </ClInclude>
@@ -154,9 +145,6 @@
     </ClInclude>
     <ClInclude Include="Core\Events\EventManager.h">
       <Filter>Events</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Entity\IComponent.h">
-      <Filter>Entities</Filter>
     </ClInclude>
     <ClInclude Include="Core\Render\RenderComponent.h">
       <Filter>Render</Filter>
@@ -179,8 +167,17 @@
     <ClInclude Include="Core\Render\Camera.h">
       <Filter>Render</Filter>
     </ClInclude>
+    <ClInclude Include="Core\Game.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\Mesh.h">
+      <Filter>Render\RenderAssets</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Entity\IComponent.h">
+      <Filter>Entities\Components</Filter>
+    </ClInclude>
     <ClInclude Include="Core\Entity\IBehavior.h">
-      <Filter>Header Files</Filter>
+      <Filter>Entities\Components</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

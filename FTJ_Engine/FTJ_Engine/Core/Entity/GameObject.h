@@ -26,7 +26,6 @@ namespace FTJ
 
 	public:
 		CGameObject(CEntityManager* _em);
-
 		void Destroy();
 
 		//COMPONENTS

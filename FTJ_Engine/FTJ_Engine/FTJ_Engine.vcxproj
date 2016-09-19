@@ -98,7 +98,6 @@
     <ClCompile Include="Core\Render\Mesh.cpp" />
     <ClCompile Include="Core\Render\RenderComponent.cpp" />
     <ClCompile Include="Core\Time\XTime.cpp" />
-    <ClCompile Include="Game\AttackCommand.cpp" />
     <ClCompile Include="Game\Entities\Player.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -116,14 +115,12 @@
     <ClInclude Include="Core\Events\Listener.h" />
     <ClInclude Include="Core\FTJ_Console.h" />
     <ClInclude Include="Core\Game.h" />
-    <ClInclude Include="Core\Input\Command.h" />
     <ClInclude Include="Core\Input\InputManager.h" />
     <ClInclude Include="Core\Render\Camera.h" />
     <ClInclude Include="Core\Render\FTJ_RenderManager.h" />
     <ClInclude Include="Core\Render\Mesh.h" />
     <ClInclude Include="Core\Render\RenderComponent.h" />
     <ClInclude Include="Core\Time\XTime.h" />
-    <ClInclude Include="Game\AttackCommand.h" />
     <ClInclude Include="Game\Entities\Player.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>

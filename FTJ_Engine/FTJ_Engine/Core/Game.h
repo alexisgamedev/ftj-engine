@@ -26,7 +26,6 @@ using namespace std;
 #include "Input\InputManager.h"
 
 #include "../Game/Entities/Player.h"
-#include "../Game/AttackCommand.h"
 
 #include "Entity\EntityManager.h"
 
@@ -43,7 +42,6 @@ class CGame
 	FTJ::CEntityManager		m_EntityManager;
 
 	CPlayer *m_pPlayer;
-	CAttackCommand* attackCommands[3];
 
 	XTime*				xTime;
 

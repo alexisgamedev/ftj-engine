@@ -52,10 +52,6 @@ CGame::CGame(HINSTANCE hinst, WNDPROC proc)
 	m_pInputManager->ActivateKey('L');
 
 	m_pPlayer = new CPlayer();
-
-	attackCommands[0] = new CAttackCommand('J');
-	attackCommands[1] = new CAttackCommand('K');
-	attackCommands[2] = new CAttackCommand('L');
 }
 
 //************************************************************
@@ -82,18 +78,10 @@ bool CGame::Run()
 
 	m_pEventManager->Update();
 
-	if (CInputManager::GetInstance()->GetKeyPress('J'))
-		attackCommands[0]->Execute(m_pPlayer);
-	if (CInputManager::GetInstance()->GetKeyPress('K'))
-		attackCommands[1]->Execute(m_pPlayer);
-	if (CInputManager::GetInstance()->GetKeyPress('L'))
-		attackCommands[2]->Execute(m_pPlayer);
-
 	m_EntityManager.Update(dt);
 
-	m_pRenderManager->Render();
-
 	m_pInputManager->UpdateKeyStates(dt);
+	m_pRenderManager->Render();
 	return true;
 }
 
@@ -103,7 +91,6 @@ bool CGame::Run()
 
 bool CGame::ShutDown()
 {
-	delete[]attackCommands;
 	delete m_pPlayer;
 
 	CInputManager::DestroyInstance();
