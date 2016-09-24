@@ -282,10 +282,10 @@ namespace FTJ
 		switch (_renderComponent->GetDepth())
 		{
 		case eDepth::HUD:
-			m_mRenderableScenes[_state].m_vHUDNodes.push_back(_renderComponent);
+			m_mRenderableScenes[scene].m_vHUDNodes.push_back(_renderComponent);
 			break;
 		case eDepth::Playable:
-			m_mRenderableScenes[_state].m_vPlayableNodes.push_back(_renderComponent);
+			m_mRenderableScenes[scene].m_vPlayableNodes.push_back(_renderComponent);
 			break;
 		default:
 			//Log("ERROR: Unexpected case in CRenderManager::AddRenderNode");
