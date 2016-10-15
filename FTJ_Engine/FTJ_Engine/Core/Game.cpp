@@ -47,11 +47,7 @@ CGame::CGame(HINSTANCE hinst, WNDPROC proc)
 
 	m_pInputManager = CInputManager::GetInstance();
 
-	m_pInputManager->ActivateKey('J');
-	m_pInputManager->ActivateKey('K');
-	m_pInputManager->ActivateKey('L');
-
-	m_pPlayer = new CPlayer();
+	m_vGameScenes.push_back(new CMainGameScene(this));
 }
 
 //************************************************************
@@ -78,10 +74,11 @@ bool CGame::Run()
 
 	m_pEventManager->Update();
 
-	m_EntityManager.Update(dt);
-
 	m_pInputManager->UpdateKeyStates(dt);
-	//m_pRenderManager->Render();
+
+	//RENDER
+	m_pRenderManager->Render(m_pCurrentGameScene);
+
 	return true;
 }
 
@@ -91,8 +88,6 @@ bool CGame::Run()
 
 bool CGame::ShutDown()
 {
-	delete m_pPlayer;
-
 	CInputManager::DestroyInstance();
 	CEventManager::GetInstance()->Terminate();
 
@@ -102,4 +97,17 @@ bool CGame::ShutDown()
 
 	UnregisterClass(L"DirectXApplication", application);
 	return true;
+}
+
+void CGame::SwitchGameScene(GAME_SCENE _newScene)
+{
+	if (m_pCurrentGameScene == m_vGameScenes[_newScene])
+		return;//cant switch to same state
+
+	if (m_pCurrentGameScene != NULL)
+		m_pCurrentGameScene->OnScene_Exit();
+
+	m_pCurrentGameScene = m_vGameScenes[_newScene];
+
+	m_pCurrentGameScene->OnScene_Enter();
 }

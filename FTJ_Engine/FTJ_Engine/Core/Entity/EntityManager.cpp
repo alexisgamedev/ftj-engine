@@ -13,6 +13,12 @@ namespace FTJ
 
 	CEntityManager::~CEntityManager()
 	{
+		int nObjects = m_vGameObjects.size();
+		for (int i = 0; i < nObjects; i++)
+		{
+			delete m_vGameObjects[i];
+		}
+		m_vGameObjects.clear();
 	}
 
 	void CEntityManager::Update(const float _deltaTime)

@@ -20,12 +20,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wparam, LPARAM lparam);
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPTSTR, int)
 {
 	srand(unsigned int(time(0)));
-	CGame myApp(hInstance, (WNDPROC)WndProc);
+	CGame game(hInstance, (WNDPROC)WndProc);
 	MSG msg; ZeroMemory(&msg, sizeof(msg));
 
 
 	//LOOP
-	while (msg.message != WM_QUIT && myApp.Run())
+	while (msg.message != WM_QUIT && game.Run())
 	{
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
@@ -33,7 +33,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPTSTR, int)
 			DispatchMessage(&msg);
 		}
 	}
-	myApp.ShutDown();
+	game.ShutDown();
 	return 0;
 }
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)

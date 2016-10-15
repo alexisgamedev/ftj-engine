@@ -25,37 +25,29 @@ using namespace std;
 #include "Events\EventManager.h"
 #include "Input\InputManager.h"
 
-#include "../Game/Entities/Player.h"
+#include "GameScenes\MainGameScene.h"
 
-#include "Entity\EntityManager.h"
+using namespace FTJ;
 
 class CGame
 {
 	HINSTANCE			application;
 	WNDPROC				appWndProc;
 	HWND				window;
+	XTime*				xTime;
 
 	FTJ::CInputManager*		m_pInputManager;
 	FTJ::CEventManager*		m_pEventManager;
 	FTJ::CRenderManager*	m_pRenderManager;
 
-	FTJ::CEntityManager		m_EntityManager;
-
-	CPlayer *m_pPlayer;
-
-	XTime*				xTime;
-
-	float direc = 900.f;
-	float sdirec = 600.f;
-
-	//CAMERA
-	XMMATRIX viewT, viewRot;
-	float angleY = -0.314f;
-	float angleX = 0.f;
+	FTJ::IGameScene* m_pCurrentGameScene;
+	std::vector<FTJ::IGameScene*> m_vGameScenes;
 
 public:
 
 	CGame(HINSTANCE hinst, WNDPROC proc);
 	bool Run();
 	bool ShutDown();
+
+	void SwitchGameScene(GAME_SCENE _newScene);
 };

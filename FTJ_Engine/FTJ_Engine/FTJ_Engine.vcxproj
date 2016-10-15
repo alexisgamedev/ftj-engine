@@ -93,6 +93,7 @@
     <ClCompile Include="Core\Events\Listener.cpp" />
     <ClCompile Include="Core\Game.cpp" />
     <ClCompile Include="Core\GameScenes\IGameScene.cpp" />
+    <ClCompile Include="Core\GameScenes\MainGameScene.cpp" />
     <ClCompile Include="Core\Input\InputManager.cpp" />
     <ClCompile Include="Core\Main.cpp" />
     <ClCompile Include="Core\Render\Camera.cpp" />
@@ -119,6 +120,7 @@
     <ClInclude Include="Core\FTJ_Console.h" />
     <ClInclude Include="Core\Game.h" />
     <ClInclude Include="Core\GameScenes\IGameScene.h" />
+    <ClInclude Include="Core\GameScenes\MainGameScene.h" />
     <ClInclude Include="Core\Input\InputManager.h" />
     <ClInclude Include="Core\Render\Camera.h" />
     <ClInclude Include="Core\Render\FTJ_RenderManager.h" />

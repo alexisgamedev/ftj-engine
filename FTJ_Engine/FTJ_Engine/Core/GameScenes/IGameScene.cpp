@@ -3,13 +3,10 @@
 namespace FTJ
 {
 
-	IGameScene::IGameScene()
+	IGameScene::IGameScene(CGame* _pGame) : 
+		m_pGame(_pGame)
 	{
 	}
 
-
-	IGameScene::~IGameScene()
-	{
-	}
-
+	IGameScene::~IGameScene(){}
 }
