@@ -16,6 +16,8 @@ namespace FTJ
 	class IBehavior;
 	class CTransform;
 
+	class IGameScene;
+
 	class CGameObject : public IEntity
 	{
 		friend class CEntityManager;
@@ -59,6 +61,10 @@ namespace FTJ
 		//behaviors
 		void StartBehaviors();
 		virtual void UpdateBehaviors(const float _fDeltaTime);
+
+		CEntityManager* GetEntityManager() const { return m_pEntityManager; }
+		IGameScene* GetGameScene() const;
+
 
 		//friend bool ToDestroy(CEntityManager* _om, CGameObject* obj);
 	};

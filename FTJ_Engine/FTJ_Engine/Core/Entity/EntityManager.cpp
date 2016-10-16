@@ -7,8 +7,10 @@
 namespace FTJ
 {
 
-	CEntityManager::CEntityManager()
+	CEntityManager::CEntityManager(IGameScene* _pGameScene) :
+		m_pGameScene(_pGameScene)
 	{
+
 	}
 
 	CEntityManager::~CEntityManager()

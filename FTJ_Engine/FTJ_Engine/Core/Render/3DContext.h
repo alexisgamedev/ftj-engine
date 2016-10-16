@@ -13,44 +13,51 @@
 
 #include "BaseContext.h"
 
-class CRenderComponent;
-
-class C3DContext : public CBaseContext
+namespace FTJ
 {
 
-private:
+	class CRenderComponent;
 
-	// Members
-	ID3D11BlendState*		m_pBlendState;
-	ID3D11Buffer*			m_pPSObjectCB;
-	ID3D11Buffer*			m_pPSLightInfoCB;
-	ID3D11Buffer*			m_pPSDirectionalLightsCB;
-	ID3D11Buffer*			m_pPSPointLightsCB;
-	ID3D11Buffer*			m_pPSSpotLightsCB;
-	
-	// Helper Functions 
+	class C3DContext : public CBaseContext
+	{
+
+	private:
+
+		// Members
+		//ID3D11BlendState*		m_pBlendState;
+
+		ID3D11Buffer*			m_pPSDirectionalLightsCB;
+
+		// Helper Functions 
 
 
-public:
-	virtual void CastShadow(CRenderComponent* pMeshRender) override;
+	public:
+		// Constructors
+		C3DContext();
 
-	// Constructors
-	C3DContext();
+		// Destructors
+		virtual ~C3DContext();
 
-	// Destructors
-	virtual ~C3DContext();
+		// Operators
 
-	// Operators
+		// Accessors
 
-	// Accessors
+		// Mutators
 
-	// Mutators
+		// Methods
+		virtual void Initialize(CRenderManager* _pRenderer,
 
-	// Methods
-	virtual void Initialize(TInitContexInfo &_InitInfo) override;
-	virtual void ManageBuffers(ID3D11DeviceContext* _pContext, CRenderComponent* _pComponent) override;
-	virtual void MakeCommandList(CRenderComponent* _cRenderComponent) override;
-	virtual void Shutdown() override;
-};
+			ID3D11Device*			pDevice,
+			D3D11_VIEWPORT			*pViewport,
+			ID3D11DeviceContext*	m_pContext,
 
+			ID3D11DepthStencilView*	pDSV,
+			ID3D11RenderTargetView*	pRTV) override;
+
+		virtual void Shutdown() override;
+
+		virtual void Render(CRenderComponent* _pRenderComponent) override;
+		virtual void RemapBuffers(CRenderComponent* _pRenderComponent) override;
+	};
+}
 #endif

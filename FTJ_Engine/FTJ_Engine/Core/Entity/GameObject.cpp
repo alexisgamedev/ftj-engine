@@ -113,4 +113,6 @@ namespace FTJ
 		IComponent* comp = iter->second;
 		return comp;
 	}
+
+	IGameScene* CGameObject::GetGameScene() const { return m_pEntityManager->GetGameScene(); }
 }

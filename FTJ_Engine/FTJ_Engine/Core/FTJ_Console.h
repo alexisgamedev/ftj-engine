@@ -6,6 +6,9 @@
 #include <io.h>
 #include <fcntl.h>
 
+#include "Log\Log.h"
+#include "Log\DXLog.h"
+
 namespace FTJ
 {
 	class Console
@@ -69,7 +72,7 @@ namespace FTJ
 			FreeConsole();
 		}
 
-		static void Log(const char* _message)
+		static void Print(const char* _message)
 		{
 			std::cout << _message << std::endl;
 		}

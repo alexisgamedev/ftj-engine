@@ -27,14 +27,23 @@ namespace FTJ
 		ID3D11Buffer*	vertexbuffer;
 		ID3D11Buffer*	indexBuffer;
 
-		CMesh() = default;
-	public:
 		vector<uint>		indices;
 		vector<MeshVertex>	vertices;
 
-		static CMesh* LoadMeshFromOBJ(const char *path, ID3D11Device *device);
+		CMesh() = default;
+
+		static bool LoadOBJ(const char* path, CMesh* _pMesh);
+		static int LoadBIN(const char* path, CMesh* _pMesh);
+
+	public:
 		~CMesh();
 
-		void Draw(ID3D11DeviceContext *context);
+		static int LoadMesh(const char *path, ID3D11Device *device, CMesh** _outMesh);
+
+		uint GetIndicesCount() const; 
+		uint GetVerticesCount() const; 
+
+		ID3D11Buffer* GetVertexBuffer() const { return vertexbuffer; }
+		ID3D11Buffer* GetIndexBuffer() const { return indexBuffer; }
 	};
 }

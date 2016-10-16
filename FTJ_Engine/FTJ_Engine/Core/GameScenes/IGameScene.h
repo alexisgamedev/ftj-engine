@@ -21,9 +21,9 @@ namespace FTJ
 		IGameScene(CGame* _pGame);
 		virtual ~IGameScene();
 
-		virtual void OnScene_Enter();
+		virtual void OnScene_Enter(){}
 		virtual void OnScene_Update(const float _deltaTime) = 0;
-		virtual void OnScene_Exit();
+		virtual void OnScene_Exit() {}
 
 		virtual GAME_SCENE GetGameScene() = 0;
 

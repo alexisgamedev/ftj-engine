@@ -1,10 +1,12 @@
 #include "Mesh.h"
 #define LOADMESH_BINARY 0
 
+#include "../FTJ_Console.h"
+
 namespace FTJ
 {
 
-	bool LoadOBJ(const char* path, CMesh* _pMesh)
+	bool CMesh::LoadOBJ(const char* path, CMesh* _pMesh)
 	{
 		std::vector<MeshVertex> & vertices = _pMesh->vertices;
 
@@ -88,7 +90,7 @@ namespace FTJ
 		return true;
 	}
 
-	int LoadBIN(const char* path, CMesh* _pMesh)
+	int CMesh::LoadBIN(const char* path, CMesh* _pMesh)
 	{
 		return 1;
 	}
@@ -98,77 +100,71 @@ namespace FTJ
 
 	}
 
-	bool  HandleMeshLoad(const char* path, CMesh* _pMesh)
+	/*static*/ int CMesh::LoadMesh(const char *path, ID3D11Device *device, CMesh** _outMesh)
 	{
+		*_outMesh = new CMesh();
+		CMesh* pMesh = *_outMesh;
+
 		int result;
-
 #if LOADMESH_BINARY
-		result = LoadBIN(path, _pMesh);
+		result = LoadBIN(path, pMesh);
 #else
-		result = LoadOBJ(path, _pMesh);
+		result = LoadOBJ(path, pMesh);
 #endif
-
-		return result;
-	}
-
-	/*static*/ CMesh* CMesh::LoadMeshFromOBJ(const char *path, ID3D11Device *device)
-	{
-		CMesh* mesh = new CMesh();
-
-		//LOAD MODEL
-		bool result = HandleMeshLoad(path, mesh);
 		if (!result)
-			return nullptr;
+			return result;
 
 		D3D11_BUFFER_DESC bufferDesc;
 		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
 		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_IMMUTABLE;
 		bufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bufferDesc.CPUAccessFlags = NULL;
-		bufferDesc.ByteWidth = sizeof(MeshVertex) * mesh->vertices.size();
+		bufferDesc.ByteWidth = sizeof(MeshVertex) * pMesh->vertices.size();
 		bufferDesc.StructureByteStride = sizeof(MeshVertex);
 
 
 		// TODO: PART 2 STEP 3d
 		D3D11_SUBRESOURCE_DATA pInitial;
 		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
-		pInitial.pSysMem = (const void*)mesh->vertices.data();
+		pInitial.pSysMem = (const void*)pMesh->vertices.data();
 		pInitial.SysMemPitch = sizeof(MeshVertex);
 		pInitial.SysMemSlicePitch = 1;
 
 		int strides = sizeof(MeshVertex);
 		int offsets = 0;
-		HRESULT hr = device->CreateBuffer(&bufferDesc, &pInitial, &mesh->vertexbuffer);
+		if (!DXCall(device->CreateBuffer(&bufferDesc, &pInitial, &pMesh->vertexbuffer)))
+			Log("failed creating 3D Object Vertex Buffer");
+		DXName(pMesh->vertexbuffer, "3D Object Vertex Buffer");
 
 		//INDEX BUFFER
 		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
 		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_DEFAULT;
-		bufferDesc.ByteWidth = sizeof(uint) * mesh->indices.size();
+		bufferDesc.ByteWidth = sizeof(uint) * pMesh->indices.size();
 		bufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
 
 		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
-		pInitial.pSysMem = mesh->indices.data();
+		pInitial.pSysMem = pMesh->indices.data();
 		pInitial.SysMemPitch = 0;
 		pInitial.SysMemSlicePitch = 0;
 
-		hr = device->CreateBuffer(&bufferDesc, &pInitial, &mesh->indexBuffer);
+		if (!DXCall(device->CreateBuffer(&bufferDesc, &pInitial, &pMesh->indexBuffer)))
+			Log("failed creating 3D Object Index Buffer");
+		DXName(pMesh->indexBuffer, "3D Object Index Buffer");
 
-		return mesh;
+		return 0;
 	}
 	CMesh::~CMesh()
 	{
 		indexBuffer->Release();
 		vertexbuffer->Release();
-
 	}
 
-	void CMesh::Draw(ID3D11DeviceContext *context)
+	uint CMesh::GetIndicesCount() const
 	{
-		uint strides = sizeof(MeshVertex);
-		uint offset = 0;
-		context->IASetIndexBuffer(indexBuffer, DXGI_FORMAT_R32_UINT, 0);
-		context->IASetVertexBuffers(0, 1, &vertexbuffer, &strides, &offset);
-
-		context->DrawIndexed(indices.size(), 0, 0);
-	}
+		return indices.size();
+	};
+	uint CMesh::GetVerticesCount() const
+	{
+		return vertices.size();
+	};
 }

@@ -12,53 +12,51 @@
 #define C2D_CONTEXT_H
 
 #include "BaseContext.h"
-#include "../UI/ToolKit/SpriteFont.h"
-#include "../UI/ToolKit/SpriteBatch.h"
-using namespace DirectX;
 
-class TextRenderer;
-class SpriteRenderer;
+//using namespace DirectX;
 
-class C2DContext : public CBaseContext
+namespace FTJ
 {
+class CSpriteRenderer;
 
-private:
-	ID3D11BlendState*		m_pBlendState;
-	// Members
-	ID3D11GeometryShader*	m_pGeometryShader;
-	ID3D11Buffer*			m_pHUDConstantBuffer;
-	ID3D11DeviceContext*	m_pBatchContext;
+	class C2DContext : public CBaseContext
+	{
 
-	SpriteBatch						*m_pBatch;
+	private:
+		ID3D11BlendState*		m_pBlendState;
+		// Members
+		ID3D11GeometryShader*	m_pDefault_GS;
+		ID3D11Buffer*			m_pHUDConstantBuffer;
 
-	// Helper Functions 
-	void RenderText(TextRenderer* _info);
+	public:
+		// Constructors
+		C2DContext();
 
-public:
-	// Constructors
-	C2DContext();
+		// Destructors
+		virtual ~C2DContext();
 
-	// Destructors
-	virtual ~C2DContext() ;
+		// Operators
 
-	// Operators
+		// Accessors
 
-	// Accessors
+		// Mutators
 
-	// Mutators
+		// Override Methods
+		virtual void Initialize(CRenderManager* _pRenderer,
 
-	// Override Methods
-	virtual void Initialize(TInitContexInfo &_InitInfo) override;
-	virtual void ManageBuffers(ID3D11DeviceContext* _pContext = nullptr, CRenderComponent* _pComponent = nullptr) override;
-	virtual void MakeCommandList(CRenderComponent* _cRenderComponent) override;
-	virtual void Shutdown() override;
+			ID3D11Device*			pDevice,
+			D3D11_VIEWPORT*			pViewport,
+			ID3D11DeviceContext*	m_pContext,
 
-	// Personal Methods
-	void BeginRender();
-	void Render(CRenderComponent* _pComponent);
-	void EndRender();
+			ID3D11DepthStencilView*	pDSV,
+			ID3D11RenderTargetView*	pRTV) override;
 
-	void SetUpBatch(ID3D11DeviceContext *pContext);
-};
+		virtual void Shutdown() override;
 
+		virtual void Render(CRenderComponent* _pComponent) override;
+		virtual void RemapBuffers(CRenderComponent* _pRenderComponent) override;
+
+	};
+
+}
 #endif

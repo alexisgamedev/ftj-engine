@@ -20,10 +20,11 @@ namespace FTJ
 	{
 		data->mutex->lock();
 
-		CMesh* mesh = CMesh::LoadMeshFromOBJ(data->path.c_str(), data->device);
+		CMesh* mesh;
+		CMesh::LoadMesh(data->path.c_str(), data->device, &mesh);
 		if (mesh)
 		{
-			//cout << "Success - loaded: " << data->path << endl;
+			cout << "Success - loaded: " << data->path << endl;
 			(*data->Meshes)[data->path] = mesh;
 		}
 
@@ -81,7 +82,7 @@ namespace FTJ
 			}
 		}
 
-		FTJ::Console::Log("Asset Manager Initialized");
+		FTJ::Console::Print("Asset Manager Initialized");
 	}
 
 	void CAssetManager::LoadModels()
@@ -91,7 +92,7 @@ namespace FTJ
 		TiXmlDocument document;
 		if (document.LoadFile(filePath.c_str()) == false)
 		{
-			FTJ::Console::Log("Error loading: ModelNames.xml");
+			FTJ::Console::Print("Error loading: ModelNames.xml");
 			return;
 		}
 
@@ -120,14 +121,8 @@ namespace FTJ
 		{
 			threadData.path = (filePath + modelNames[i]).c_str();
 			threads.push_back(thread(LoadMeshAsync, &threadData));
+			threads[i].join();
 		}
-
-		for (int i = 0; i < meshAmount; i++)
-		{
-			if (threads[i].joinable())
-				threads[i].join();
-		}
-
 	}
 
 	void CAssetManager::Terminate()

@@ -39,6 +39,9 @@
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
+    <Filter Include="Render\Context">
+      <UniqueIdentifier>{4f81f6cf-5899-4dc3-8d1b-6364b6ec36d4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
@@ -118,6 +121,27 @@
     </ClCompile>
     <ClCompile Include="Core\Entity\Transform.cpp">
       <Filter>Entities\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\2DContext.cpp">
+      <Filter>Render\Context</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\3DContext.cpp">
+      <Filter>Render\Context</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\BaseContext.cpp">
+      <Filter>Render\Context</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Log\Log.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\SpriteRenderer.cpp">
+      <Filter>Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Log\DXLog.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Render\MeshRenderer.cpp">
+      <Filter>Render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -199,12 +223,48 @@
     <ClInclude Include="Game\Entities\Player.h">
       <Filter>Behaviors</Filter>
     </ClInclude>
+    <ClInclude Include="Core\Render\2DContext.h">
+      <Filter>Render\Context</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\3DContext.h">
+      <Filter>Render\Context</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\BaseContext.h">
+      <Filter>Render\Context</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\Log.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\Log.hpp">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\SpriteRenderer.h">
+      <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\DXLog.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\DXLog.hpp">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Render\MeshRenderer.h">
+      <Filter>Render</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Assets\Shaders\Texture_PS.hlsl">
+    <FxCompile Include="Assets\Shaders\Default2D_GS.hlsl">
       <Filter>Render\Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="Assets\Shaders\Texture_VS.hlsl">
+    <FxCompile Include="Assets\Shaders\Default2D_PS.hlsl">
+      <Filter>Render\Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="Assets\Shaders\Default2D_VS.hlsl">
+      <Filter>Render\Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="Assets\Shaders\Default3D_PS.hlsl">
+      <Filter>Render\Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="Assets\Shaders\Default3D_VS.hlsl">
       <Filter>Render\Shaders</Filter>
     </FxCompile>
   </ItemGroup>

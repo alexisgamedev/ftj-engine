@@ -10,8 +10,8 @@
 #include <DirectXMath.h>
 using namespace DirectX;
 
-typedef unsigned int uint;
-
+#include "2DContext.h"
+#include "3DContext.h"
 
 namespace FTJ
 {
@@ -49,7 +49,10 @@ namespace FTJ
 
 		CAssetManager*				m_pAssetManager;
 		//CCamera*						m_pCamera;
+
 		ShaderDefinitions::SCENE_BUFFER tSceneBufferData;
+		std::unordered_map<IGameScene*, TRenderScene>	m_mRenderableScenes;
+
 
 		ID3D11Device*					device;
 		ID3D11DeviceContext*			context;
@@ -59,25 +62,18 @@ namespace FTJ
 
 		ID3D11Texture2D*				depthBuffer;
 		ID3D11DepthStencilView*			DSV;
-		ID3D11SamplerState*				samplerState;
-
-		//SHADERS
-		ID3D11InputLayout*				layoutTexture;
-		ID3D11VertexShader*				VStexture;
-		ID3D11PixelShader*				PStexture;
 
 		//CBUFFERS
-		ID3D11Buffer*					pixelCBuffer;
 		ID3D11Buffer*					constantBufferScene;
 
-		struct LIGHT_BUFFER_PS
-		{
-			XMFLOAT4 lightDirection;
-		};
-		LIGHT_BUFFER_PS sceneToPS;
+		//SAMPLERS
+		ID3D11SamplerState		*m_pClampSampler;
+		ID3D11SamplerState		*m_pWrapSampler;
 
-		//std::vector<CRenderComponent*>		m_vRenderableObjects;
-		std::unordered_map<IGameScene*,TRenderScene>	m_mRenderableScenes;
+		//CONTEXT
+		C3DContext		m_3DContext;
+		C2DContext		m_2DContext;
+
 
 	public:
 
@@ -96,11 +92,16 @@ namespace FTJ
 		CMesh* FindMesh(std::string _meshName);
 		Texture* FindTexture(std::wstring _textureName);
 
+		inline CAssetManager* const GetAssetManager() { return m_pAssetManager; }
+		
+		inline ID3D11SamplerState* GetWrapSampler() { return m_pWrapSampler; }
+		inline ID3D11SamplerState* GetClampSampler() { return m_pClampSampler; }
+
 		//const CCamera* GetCamera() const { return m_pCamera; }
 
 	private:
 
-		void ReMap(ID3D11DeviceContext* c);
+		void RenderComponent(CRenderComponent* _pRenderComponent);
 	};
 
 }

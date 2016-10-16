@@ -14,7 +14,6 @@ struct VSOutput
 	float2 UV	: TEXCOORD;
 	float3 Nrms	: NORMALS;
 
-	float4 lightViewPosition : TEXCOORD1;
 };
 
 cbuffer OBJECT : register(b0)
@@ -25,9 +24,6 @@ cbuffer SCENE : register(b1)
 {
 	float4x4 viewMatrix;
 	float4x4 projectionMatrix;
-	float4x4 lightViewProj;
-	float4   cameraPos;
-	float4   cameraUp;
 }
 
 VSOutput main(VSInput input)
@@ -45,11 +41,6 @@ VSOutput main(VSInput input)
 	output.posW = localW;
 	output.UV = input.UVs.xy;
 	output.Nrms = mul(float4(input.Nrms,0), worldMatrix).xyz;
-
-	float4 
-	lPos = mul(float4(input.posL, 1), worldMatrix);
-	lPos = mul(lPos, lightViewProj);
-	output.lightViewPosition = lPos;
 
 	return output;
 }

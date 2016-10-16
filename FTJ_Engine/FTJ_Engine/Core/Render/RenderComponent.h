@@ -3,9 +3,15 @@
 
 #include "FTJ_ShaderDefinitions.h"
 
+#include "atlbase.h"
+
 namespace FTJ
 {
 	using namespace ShaderDefinitions;
+
+	enum RENDER_CONTEXT { CONTEXT_2D, CONTEXT_3D};
+
+	class CRenderManager;
 
 	class CMesh;
 	class Texture;
@@ -14,25 +20,24 @@ namespace FTJ
 
 	class CRenderComponent : public IComponent
 	{
+	protected:
 		eDepth		m_eDepth;
-
-		CMesh*		m_pMesh = nullptr;
 		Texture*	m_pTexture = nullptr;
 
 		CTransform* m_pTransform;
 
 	public:
-		CRenderComponent(CGameObject* _gameObject, eDepth _depth);
+		CRenderComponent(CGameObject* _gameObject, CRenderManager* _rm, eDepth _depth);
 		~CRenderComponent();
 
+		CTransform* GetTransform() const { return m_pTransform; }
+
 		//Rendering
-		void SetMesh(std::string _meshName);
+		eDepth		GetDepth() const { return m_eDepth; }
+		Texture*	GetTexture() const { return m_pTexture; }
+
 		void SetTexture(std::wstring _textureName);
 
-		CMesh*		GetMesh() const { return m_pMesh; }
-		Texture*	GetTexture() const { return m_pTexture; }
-		eDepth		GetDepth() const { return m_eDepth; }
-
-		CTransform* GetTransform() const { return m_pTransform; }
+		virtual RENDER_CONTEXT GetRenderContext() const = 0;
 	};
 }

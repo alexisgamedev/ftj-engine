@@ -12,7 +12,7 @@ namespace FTJ
 	//--------------------------------------------------------------------------------
 	CInputManager*  CInputManager::GetInstance() {
 		if (!s_pInstance) {
-			Console::Log("call to CInputManager::GetInstance() before being CreateInstance()");
+			Console::Print("call to CInputManager::GetInstance() before being CreateInstance()");
 			assert(0); // 
 		}
 		return s_pInstance;

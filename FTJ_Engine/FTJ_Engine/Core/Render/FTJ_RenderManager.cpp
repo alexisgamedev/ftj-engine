@@ -1,12 +1,8 @@
 #include "FTJ_RenderManager.h"
 
 //ASSETS
-#include "../Asset/AssetManager.h"
 #include "Mesh.h"
-
-//SHADERS
-#include "..\..\Assets\Shaders\CompiledShaders\Texture_VS.csh"
-#include "..\..\Assets\Shaders\CompiledShaders\Texture_PS.csh"
+#include "../Asset/AssetManager.h"
 
 //Entity RELATED
 #include "../Entity/EntityManager.h"
@@ -15,6 +11,8 @@
 
 #include "RenderComponent.h"
 #include "Camera.h"
+
+#include "../FTJ_Console.h"
 
 namespace FTJ
 {
@@ -89,9 +87,6 @@ namespace FTJ
 
 		//CONSTANT BUFFER SCENE/ CAMERA
 #if 1
-		tSceneBufferData.worldMatrix = XMMatrixIdentity();
-
-
 		float nearPlane = 0.1f;
 		float farPlane = 500.f;
 		float FOV = 65.f / 180.f* 3.1416f;
@@ -116,26 +111,6 @@ namespace FTJ
 		pInitial.SysMemSlicePitch = 0;// 1;
 
 		hr = device->CreateBuffer(&bufferDesc, &pInitial, &constantBufferScene);
-
-		//PIXEL CBUFFER
-		sceneToPS.lightDirection.x = 0.2f;
-		sceneToPS.lightDirection.y = -0.5f;
-		sceneToPS.lightDirection.z = 0.5f;
-		sceneToPS.lightDirection.w = 0.f;
-
-		memset(&bufferDesc, 0, sizeof(D3D11_BUFFER_DESC));
-		bufferDesc.Usage = D3D11_USAGE::D3D11_USAGE_DYNAMIC;// D3D11_USAGE::D3D11_USAGE_DEFAULT;
-		bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;//NULL;
-		bufferDesc.ByteWidth = sizeof(LIGHT_BUFFER_PS);
-		bufferDesc.StructureByteStride = 0;
-
-		memset(&pInitial, 0, sizeof(D3D11_SUBRESOURCE_DATA));
-		pInitial.pSysMem = &sceneToPS;
-		pInitial.SysMemPitch = 0; //sizeof(SEND_TO_VRAM);
-		pInitial.SysMemSlicePitch = 0;// 1;
-
-		hr = device->CreateBuffer(&bufferDesc, &pInitial, &pixelCBuffer);
 
 #endif
 
@@ -166,44 +141,38 @@ namespace FTJ
 		context->OMSetRenderTargets(1, &RTV, DSV);
 #pragma endregion
 
-#pragma region LAYOUT
-		// ADD SHADERS TO PROJECT, SET BUILD OPTIONS & COMPILE
-		hr = device->CreateVertexShader(Texture_VS, sizeof(Texture_VS), NULL, &VStexture);
-		hr = device->CreatePixelShader(Texture_PS, sizeof(Texture_PS), NULL, &PStexture);
-
-		// TODO: PART 2 STEP 8a
-		D3D11_INPUT_ELEMENT_DESC vLayoutT[] =
-		{
-			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-			{ "UV", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-			{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-			//{ "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 }
-		};
-		// TODO: PART 2 STEP 8b
-		hr = device->CreateInputLayout(vLayoutT, 3, Texture_VS, sizeof(Texture_VS), &layoutTexture);
-#pragma endregion
-
 #pragma region SAMPLER_STATE
-		D3D11_SAMPLER_DESC samplerDesc;
-		memset(&samplerDesc, 0, sizeof(D3D11_SAMPLER_DESC));
-		samplerDesc.Filter = D3D11_FILTER::D3D11_FILTER_MIN_MAG_MIP_LINEAR;
-		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.MinLOD = (-FLT_MAX);
-		samplerDesc.MaxLOD = (FLT_MAX);
-		samplerDesc.MaxAnisotropy = 1;
-		samplerDesc.ComparisonFunc = D3D11_COMPARISON_NEVER;
-		samplerDesc.BorderColor[0] = 1.f;
-		samplerDesc.BorderColor[1] = 1.f;
-		samplerDesc.BorderColor[2] = 1.f;
-		samplerDesc.BorderColor[3] = 1.f;
+		// Make a sampler state for the pixel shader
+		D3D11_SAMPLER_DESC SamplerStateDesc;
+		ZeroMemory(&SamplerStateDesc, sizeof(D3D11_SAMPLER_DESC));
+		SamplerStateDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+		SamplerStateDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+		SamplerStateDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+		SamplerStateDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+		SamplerStateDesc.MaxAnisotropy = 1;
+		SamplerStateDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS; //D3D11_COMPARISON_NEVER;
+		SamplerStateDesc.MaxLOD = D3D11_FLOAT32_MAX;
+		if (!DXCall(device->CreateSamplerState(&SamplerStateDesc, &m_pWrapSampler)))
+			Log("Failed to create WrapSamplerState");
+		DXName(m_pWrapSampler, "WrapSampler");
 
-		hr = device->CreateSamplerState(&samplerDesc, &samplerState);
+		ZeroMemory(&SamplerStateDesc, sizeof(D3D11_SAMPLER_DESC));
+		SamplerStateDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+		SamplerStateDesc.AddressU = D3D11_TEXTURE_ADDRESS_CLAMP;
+		SamplerStateDesc.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
+		SamplerStateDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+		SamplerStateDesc.ComparisonFunc = D3D11_COMPARISON_NEVER;
+		SamplerStateDesc.MaxLOD = D3D11_FLOAT32_MAX;
+		if (!DXCall(device->CreateSamplerState(&SamplerStateDesc, &m_pClampSampler)))
+			Log("Failed to create ClampSamplerState");
+		DXName(m_pClampSampler, "ClampSampler");
 #pragma endregion
 
 		m_pAssetManager = new CAssetManager();
 		m_pAssetManager->Initialize(device);
+
+		m_3DContext.Initialize(this, device, viewports, context, DSV, RTV);
+		m_2DContext.Initialize(this, device, viewports, context, DSV, RTV);
 	}
 
 	void CRenderManager::Terminate()
@@ -211,16 +180,13 @@ namespace FTJ
 		m_pAssetManager->Terminate();
 		delete m_pAssetManager;
 
-		pixelCBuffer->Release();
 		constantBufferScene->Release();
-
-		VStexture->Release();
-		PStexture->Release();
-		layoutTexture->Release();
 
 		depthBuffer->Release();
 		DSV->Release();
-		samplerState->Release();
+		m_pClampSampler->Release();
+		m_pWrapSampler->Release();
+
 
 		delete[]viewports;
 
@@ -236,42 +202,34 @@ namespace FTJ
 		context->ClearRenderTargetView(RTV, clearColor);
 		context->ClearDepthStencilView(DSV, D3D11_CLEAR_FLAG::D3D11_CLEAR_DEPTH, 1.0f, 0);
 
-		context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY::D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-		context->IASetInputLayout(layoutTexture);
-
-		context->VSSetShader(VStexture, nullptr, 0);
-
-		context->PSSetSamplers(0, 1, &samplerState);
-		context->PSSetShader(PStexture, nullptr, 0);
-
 		std::vector<CRenderComponent*>& m_vComponentsToRender 
 			= m_mRenderableScenes[_sceneToRender].m_vPlayableNodes;
 
 		int nCompsToRender = m_vComponentsToRender.size();
 		for (int i = 0; i < nCompsToRender; i++)
 		{
-			CRenderComponent* renderComponent = m_vComponentsToRender[i];
-
-			CMesh* pMesh = renderComponent->GetMesh();
-			Texture* pTexture = renderComponent->GetTexture();
-
-			if (pMesh && m_vComponentsToRender[i]->IsEnabled())
-			{
-				tSceneBufferData.worldMatrix = 
-					renderComponent->GetTransform()->CalculateWorldMatrix();
-				//m_Camera.GetSceneBuffer()->worldMatrix
-				//	= m_vRenderableObjects[i]->GetGameObject()->CalculateWorldMatrix();
-
-				//PS DATA
-				context->PSSetShaderResources(0, 1, &pTexture->m_pSRV);
-
-				ReMap(context);
-				pMesh->Draw(context);
-			}
+			RenderComponent(m_vComponentsToRender[i]);
 		}
 
 		//PRESENT
 		swapchain->Present(0, 0);
+	}
+
+	void CRenderManager::RenderComponent(CRenderComponent* _pRenderComponent)
+	{
+		if (_pRenderComponent->IsEnabled() == false)
+			return;
+
+		switch (_pRenderComponent->GetRenderContext())
+		{
+		case RENDER_CONTEXT::CONTEXT_2D:
+			m_2DContext.Render(_pRenderComponent);
+			break;
+
+		case RENDER_CONTEXT::CONTEXT_3D:
+			m_3DContext.Render(_pRenderComponent);
+			break;
+		}
 	}
 
 	void CRenderManager::RegisterRenderableObject(CRenderComponent* _renderComponent)
@@ -305,22 +263,4 @@ namespace FTJ
 	{
 		return m_pAssetManager->GetTexture(_textureName);
 	}
-
-	void CRenderManager::ReMap(ID3D11DeviceContext* c)
-	{
-		//MATRICES CBUFFER
-		D3D11_MAPPED_SUBRESOURCE mapSub2;
-		c->Map(constantBufferScene, 0, D3D11_MAP::D3D11_MAP_WRITE_DISCARD, 0, &mapSub2);
-		memcpy(mapSub2.pData, &tSceneBufferData, sizeof(ShaderDefinitions::SCENE_BUFFER));
-		c->Unmap(constantBufferScene, 0);
-		c->VSSetConstantBuffers(1, 1, &constantBufferScene);
-
-		//PIXEL CBUFFER
-		D3D11_MAPPED_SUBRESOURCE mapSub3;
-		c->Map(pixelCBuffer, 0, D3D11_MAP::D3D11_MAP_WRITE_DISCARD, 0, &mapSub3);
-		memcpy(mapSub3.pData, &sceneToPS, sizeof(sceneToPS));
-		c->Unmap(pixelCBuffer, 0);
-		c->PSSetConstantBuffers(0, 1, &pixelCBuffer);
-	}
-
 }

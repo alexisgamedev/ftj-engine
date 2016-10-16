@@ -7,64 +7,70 @@
 * Purpose:   		An abstract base class to
 derive all contexts from
 ************************************************/
-
 #include "BaseContext.h"
-#include "RenderManager.h"
-#include "../ObjectEngine/RenderComponent.h"
 
-CBaseContext::CBaseContext()
+#include "FTJ_RenderManager.h"
+#include "../Asset/AssetManager.h"
+
+#include "RenderComponent.h"
+
+#include "../FTJ_Console.h"
+
+#include "Mesh.h"
+
+namespace FTJ
 {
 
-}
 
-CBaseContext::~CBaseContext()
-{
-	Shutdown();
-}
+	CBaseContext::CBaseContext()
+	{
 
-void CBaseContext::Shutdown()
-{
-	SAFE_RELEASE(m_pObjectConstantBuffer);
-	SAFE_RELEASE(m_pInputLayout);
-	SAFE_RELEASE(m_pVertexShader);
-	SAFE_RELEASE(m_pPixelShader);
-}
+	}
 
-void CBaseContext::Initialize(TInitContexInfo &_InitInfo)
-{
-	m_pRenderManager = _InitInfo.pRenderer;
-	// Store the device to create setup the deferred context
-	m_pDevice = _InitInfo.pDevice;
-	m_pDeferredContext = _InitInfo.m_pImmediateContext;
-	m_pSceneConstantBuffer = _InitInfo.pVSSceneBuffer;
-	m_tViewport = _InitInfo.pViewport;
-	m_pScreenDSV = _InitInfo.pDSV;
-	m_pScreenRTV = _InitInfo.pRTV;
-	m_pDSState = _InitInfo.m_pDSState;
-}
+	CBaseContext::~CBaseContext()
+	{
+		Shutdown();
+	}
 
-void CBaseContext::SendRenderNode(TRenderNode* _tRenderNode)
-{
-	m_pRenderManager->AddRenderNode(_tRenderNode);
-}
+	void CBaseContext::Shutdown()
+	{
+		SAFE_RELEASE(m_pInputLayout);
+		SAFE_RELEASE(m_pDefault_VS);
+		SAFE_RELEASE(m_pDefault_PS);
+	}
 
-CLightManager* CBaseContext::GetLightManager()
-{
-	return m_pRenderManager->GetLightManager();
-}
+	void CBaseContext::Initialize(
+		CRenderManager* _pRenderer,
 
+		ID3D11Device*			_pDevice,
+		D3D11_VIEWPORT*			_pViewport,
+		ID3D11DeviceContext*	_pContext,
 
-CAssetManager* CBaseContext::GetAssetManager()
-{
-	return m_pRenderManager->GetAssetManager();
-}
+		ID3D11DepthStencilView*	_pDSV,
+		ID3D11RenderTargetView*	_pRTV)
+	{
+		m_pRenderManager = _pRenderer;
 
-FLOAT CBaseContext::GetScreenWidth()
-{
-	return m_pRenderManager->GetWindowWidth();
-}
+		m_pDevice = _pDevice;
+		m_tViewport = _pViewport;
+		m_pScreenDSV = _pDSV;
+		m_pScreenRTV = _pRTV;
 
-FLOAT CBaseContext::GetScreenHeight()
-{
-	return m_pRenderManager->GetWindowHeight();
+		m_pContext = _pContext;
+	}
+
+	void CBaseContext::SendRenderNode(CRenderComponent* _tRenderNode)
+	{
+		m_pRenderManager->RegisterRenderableObject(_tRenderNode);
+	}
+
+	//CLightManager* CBaseContext::GetLightManager()
+	//{
+	//	return m_pRenderManager->GetLightManager();
+	//}
+
+	CAssetManager* CBaseContext::GetAssetManager()
+	{
+		return m_pRenderManager->GetAssetManager();
+	}
 }
