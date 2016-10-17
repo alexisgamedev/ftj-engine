@@ -31,6 +31,7 @@ namespace FTJ
 		XMVECTOR GetForward() const;
 		XMVECTOR GetRight() const;
 
+		void Translate(float _x, float _y, float _z);
 		void Translate(XMVECTOR& _translation);
 
 		DirectX::XMMATRIX CalculateWorldMatrix();

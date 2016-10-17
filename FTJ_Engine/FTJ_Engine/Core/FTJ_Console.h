@@ -58,10 +58,16 @@ namespace FTJ
 
 			// make cout, wcout, cin, wcin, wcerr, cerr, wclog and clog
 			// point to console as well
+			freopen_s(&fp, "CONIN$", "r", stdin);
+			
+			freopen_s(&fp, "CONOUT$", "r", stdout);
+			
+			freopen_s(&fp, "CONOUT$", "r", stderr);
 
-			freopen("CONIN$", "r", stdin);
-			freopen("CONOUT$", "w", stdout);
-			freopen("CONOUT$", "w", stderr);
+
+			//freopen("CONIN$", "r", stdin);
+			//freopen("CONOUT$", "w", stdout);
+			//freopen("CONOUT$", "w", stderr);
 
 			std::ios::sync_with_stdio();
 

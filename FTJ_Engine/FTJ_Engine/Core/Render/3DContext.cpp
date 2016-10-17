@@ -41,9 +41,12 @@ namespace FTJ
 		ID3D11DeviceContext*	m_pContext,
 
 		ID3D11DepthStencilView*	pDSV,
-		ID3D11RenderTargetView*	pRTV)
+		ID3D11RenderTargetView*	pRTV,
+		ID3D11Buffer*			_pSceneCBuffer)
 	{
 		CBaseContext::Initialize(_pRenderer, pDevice, pViewport, m_pContext, pDSV, pRTV);
+
+		m_pSceneCBuffer = _pSceneCBuffer;
 
 		// Create Shaders
 		if (!DXCall(m_pDevice->CreateVertexShader(Default3D_VS, sizeof(Default3D_VS), nullptr, &m_pDefault_VS)))
@@ -89,15 +92,17 @@ namespace FTJ
 	{
 		MeshRenderer* pMeshRender = dynamic_cast<MeshRenderer*>(_pRenderComponent);
 
-		ID3D11Buffer *VSConstantBuffers[] = { m_pObjectConstantBuffer,  /*m_pPSDirectionalLightsCB*/ };
+		RemapBuffers(pMeshRender);
+
+		ID3D11Buffer *VSConstantBuffers[] = { m_pObjectConstantBuffer, m_pSceneCBuffer/*m_pPSDirectionalLightsCB*/ };
 		UINT numConstantBuffers = ARRAYSIZE(VSConstantBuffers);
 
 		m_pContext->VSSetConstantBuffers(0, numConstantBuffers, VSConstantBuffers);
 
-		ID3D11Buffer *PSConstantBuffers[] = {  m_pPSDirectionalLightsCB };
-		UINT numPSConstantBuffers = ARRAYSIZE(PSConstantBuffers);
+		//ID3D11Buffer *PSConstantBuffers[] = {  m_pPSDirectionalLightsCB };
+		//UINT numPSConstantBuffers = ARRAYSIZE(PSConstantBuffers);
 
-		m_pContext->PSSetConstantBuffers(0, numPSConstantBuffers, PSConstantBuffers);
+		//m_pContext->PSSetConstantBuffers(0, numPSConstantBuffers, PSConstantBuffers);
 
 		// Set the Shaders
 		m_pContext->VSSetShader(m_pDefault_VS, nullptr, 0);
@@ -114,17 +119,16 @@ namespace FTJ
 		m_pContext->IASetIndexBuffer(pMeshRender->GetMesh()->GetIndexBuffer(), DXGI_FORMAT_R32_UINT, 0);
 
 		m_pContext->IASetInputLayout(m_pInputLayout);
-		{
-			m_pContext->OMSetDepthStencilState(m_pDSState, 0);
-			m_pContext->OMSetBlendState(nullptr, nullptr, 0xffffffff);
-		}
+		//{
+		//	m_pContext->OMSetDepthStencilState(m_pDSState, 0);
+		//	m_pContext->OMSetBlendState(nullptr, nullptr, 0xffffffff);
+		//}
 
 		ID3D11ShaderResourceView *SRVs[] = { pMeshRender->GetTexture()->m_pSRV };
 		m_pContext->PSSetShaderResources(0, ARRAYSIZE(SRVs), SRVs);
 
 
-		ID3D11SamplerState* SamplerStates[] = { 
-			m_pRenderManager->GetClampSampler(), m_pRenderManager->GetWrapSampler() };
+		ID3D11SamplerState* SamplerStates[] = { m_pRenderManager->GetClampSampler(), m_pRenderManager->GetWrapSampler() };
 		UINT	numSamplers = ARRAYSIZE(SamplerStates);
 		m_pContext->PSSetSamplers(0, numSamplers, SamplerStates);
 

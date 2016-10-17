@@ -65,7 +65,7 @@ namespace FTJ
 		CEntityManager* GetEntityManager() const { return m_pEntityManager; }
 		IGameScene* GetGameScene() const;
 
-
+		inline CTransform* GetTransform() const { return m_pTransform; }
 		//friend bool ToDestroy(CEntityManager* _om, CGameObject* obj);
 	};
 

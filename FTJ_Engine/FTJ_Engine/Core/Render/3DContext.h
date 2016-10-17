@@ -25,11 +25,10 @@ namespace FTJ
 
 		// Members
 		//ID3D11BlendState*		m_pBlendState;
-
+		ID3D11Buffer*			m_pSceneCBuffer;
 		ID3D11Buffer*			m_pPSDirectionalLightsCB;
 
 		// Helper Functions 
-
 
 	public:
 		// Constructors
@@ -47,12 +46,14 @@ namespace FTJ
 		// Methods
 		virtual void Initialize(CRenderManager* _pRenderer,
 
-			ID3D11Device*			pDevice,
-			D3D11_VIEWPORT			*pViewport,
-			ID3D11DeviceContext*	m_pContext,
+			ID3D11Device*			_pDevice,
+			D3D11_VIEWPORT*			_pViewport,
+			ID3D11DeviceContext*	_pContext,
 
-			ID3D11DepthStencilView*	pDSV,
-			ID3D11RenderTargetView*	pRTV) override;
+			ID3D11DepthStencilView*	_pDSV,
+			ID3D11RenderTargetView*	_pRTV,
+			
+			ID3D11Buffer*			_pSceneCBuffer);
 
 		virtual void Shutdown() override;
 

@@ -3,6 +3,7 @@
 #include "EntityManager.h"
 #include "IComponent.h"
 #include "IBehavior.h"
+#include "Transform.h"
 
 namespace FTJ
 {
@@ -73,6 +74,12 @@ namespace FTJ
 		if (beh)
 		{//is a behavior
 			m_vBehaviors.push_back(beh);
+		}
+
+		CTransform* transform = dynamic_cast<CTransform*>(component);
+		if (transform)
+		{//is a behavior
+			m_pTransform = transform;
 		}
 
 		m_mComponents[key] = component;

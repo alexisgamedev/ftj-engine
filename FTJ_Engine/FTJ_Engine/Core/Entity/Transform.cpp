@@ -1,9 +1,12 @@
 #include "Transform.h"
+#include "GameObject.h"
 
 namespace FTJ
 {
 	CTransform::CTransform(CGameObject* _owner) : IComponent(_owner)
 	{
+		OEAddComponent(m_pGameObject, this);
+
 		m_Transform = XMMatrixIdentity();
 		
 		ScaleUniform(1.f);
@@ -99,4 +102,14 @@ namespace FTJ
 	//{
 	//	m_Transform.setRotation(_newRotation);
 	//}
+
+	void CTransform::Translate(float _x, float _y, float _z)
+	{
+		XMFLOAT3 translation = { _x, _y, _z };
+		Translate(XMLoadFloat3(&translation));
+	}
+	void CTransform::Translate(XMVECTOR& _translation)
+	{
+		m_Transform.r[3] += _translation;
+	}
 }

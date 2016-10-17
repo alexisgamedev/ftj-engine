@@ -45,8 +45,8 @@ namespace FTJ
 		ID3D11RenderTargetView	*m_pScreenRTV;
 		ID3D11DepthStencilView	*m_pScreenDSV;
 
-		ID3D11Buffer			*m_pObjectConstantBuffer;
-		ID3D11DepthStencilState	*m_pDSState;
+		ID3D11Buffer			*m_pObjectConstantBuffer;//world matrix
+		//ID3D11DepthStencilState	*m_pDSState;
 
 		//Context specific, but present in all context
 		ID3D11InputLayout		*m_pInputLayout;
@@ -55,7 +55,6 @@ namespace FTJ
 
 		// Helper Functions
 		//CLightManager* GetLightManager();
-		void SendRenderNode(CRenderComponent* _tRenderNode);
 		CAssetManager* GetAssetManager();
 
 	public:

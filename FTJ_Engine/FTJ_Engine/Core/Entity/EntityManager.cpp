@@ -58,12 +58,12 @@ namespace FTJ
 		return object;
 	}
 
-	CGameObject* CEntityManager::Create_CameraGameObject()
+	CCamera* CEntityManager::Create_CameraGameObject()
 	{
 		CGameObject* object = Create_EmptyGameObject();
 
 		CCamera *camera = new CCamera(object);
 
-		return object;
+		return camera;
 	}
 }

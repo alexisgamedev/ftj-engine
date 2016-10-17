@@ -25,7 +25,7 @@ namespace FTJ
 		if (mesh)
 		{
 			cout << "Success - loaded: " << data->path << endl;
-			(*data->Meshes)[data->path] = mesh;
+			(*data->Meshes)[data->nameKey] = mesh;
 		}
 
 		data->mutex->unlock();
@@ -36,9 +36,13 @@ namespace FTJ
 		data->mutex->lock();
 
 		Texture texture;
-		CreateDDSTextureFromFile(data->device, data->path, NULL, &texture.m_pSRV);
+		CreateDDSTextureFromFile(data->device, data->path.c_str(), NULL, &texture.m_pSRV);
 
-		(*data->Textures)[data->path] = texture;
+		if (texture.m_pSRV)
+		{
+			cout << "Success - loaded: " << data->nameKey.c_str() << endl;
+			(*data->Textures)[data->nameKey] = texture;
+		}
 
 		data->mutex->unlock();
 
@@ -71,12 +75,10 @@ namespace FTJ
 			wstring filePath = TEXTURE_PATH;
 			for (int i = 0; i < textureAmount; i++)
 			{
-				threadTextureData.path = (filePath + textureNames[i]).c_str();
+				threadTextureData.nameKey = textureNames[i];
+				threadTextureData.path = (filePath + textureNames[i]);
 				threads.push_back(thread(LoadTextureAsync, &threadTextureData));
-			}
 
-			for (int i = 0; i < textureAmount; i++)
-			{
 				if (threads[i].joinable())
 					threads[i].join();
 			}
@@ -119,6 +121,7 @@ namespace FTJ
 		filePath = MODEL_PATH;
 		for (int i = 0; i < meshAmount; i++)
 		{
+			threadData.nameKey = modelNames[i];
 			threadData.path = (filePath + modelNames[i]).c_str();
 			threads.push_back(thread(LoadMeshAsync, &threadData));
 			threads[i].join();

@@ -42,6 +42,9 @@
     <Filter Include="Render\Context">
       <UniqueIdentifier>{4f81f6cf-5899-4dc3-8d1b-6364b6ec36d4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Core\Console">
+      <UniqueIdentifier>{335356a5-e3ad-4ce6-b9e6-1674e0412547}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Time\XTime.cpp">
@@ -131,17 +134,17 @@
     <ClCompile Include="Core\Render\BaseContext.cpp">
       <Filter>Render\Context</Filter>
     </ClCompile>
-    <ClCompile Include="Core\Log\Log.cpp">
-      <Filter>Core</Filter>
-    </ClCompile>
     <ClCompile Include="Core\Render\SpriteRenderer.cpp">
       <Filter>Render</Filter>
     </ClCompile>
-    <ClCompile Include="Core\Log\DXLog.cpp">
-      <Filter>Core</Filter>
-    </ClCompile>
     <ClCompile Include="Core\Render\MeshRenderer.cpp">
       <Filter>Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Log\DXLog.cpp">
+      <Filter>Core\Console</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Log\Log.cpp">
+      <Filter>Core\Console</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -217,9 +220,6 @@
     <ClInclude Include="resource.h">
       <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="Core\FTJ_Console.h">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="Game\Entities\Player.h">
       <Filter>Behaviors</Filter>
     </ClInclude>
@@ -232,23 +232,26 @@
     <ClInclude Include="Core\Render\BaseContext.h">
       <Filter>Render\Context</Filter>
     </ClInclude>
-    <ClInclude Include="Core\Log\Log.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Log\Log.hpp">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="Core\Render\SpriteRenderer.h">
       <Filter>Render</Filter>
     </ClInclude>
-    <ClInclude Include="Core\Log\DXLog.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Log\DXLog.hpp">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="Core\Render\MeshRenderer.h">
       <Filter>Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\DXLog.h">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\DXLog.hpp">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\FTJ_Console.h">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\Log.hpp">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log\Log.h">
+      <Filter>Core\Console</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

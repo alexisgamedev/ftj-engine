@@ -59,11 +59,6 @@ namespace FTJ
 		m_pContext = _pContext;
 	}
 
-	void CBaseContext::SendRenderNode(CRenderComponent* _tRenderNode)
-	{
-		m_pRenderManager->RegisterRenderableObject(_tRenderNode);
-	}
-
 	//CLightManager* CBaseContext::GetLightManager()
 	//{
 	//	return m_pRenderManager->GetLightManager();

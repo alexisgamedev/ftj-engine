@@ -13,6 +13,8 @@ using namespace DirectX;
 #include "2DContext.h"
 #include "3DContext.h"
 
+#include "../GameScenes/IGameScene.h"
+
 namespace FTJ
 {
 	//assets
@@ -25,14 +27,14 @@ namespace FTJ
 	class CCamera;
 
 	//scene
-	class IGameScene;
+	//class IGameScene;
 
 	struct TRenderScene
 	{
 		//skybox*	skybox;
 		//std::vector<CRenderComponent*>	m_vBackgroundNodes;
 		std::vector<CRenderComponent*>		m_vPlayableNodes;
-		std::vector<CRenderComponent*>		m_vPostProcessNodes;
+		//std::vector<CRenderComponent*>		m_vPostProcessNodes;
 		std::vector<CRenderComponent*>		m_vHUDNodes;
 
 		CCamera* m_pMainCamera;
@@ -48,10 +50,8 @@ namespace FTJ
 		~CRenderManager();
 
 		CAssetManager*				m_pAssetManager;
-		//CCamera*						m_pCamera;
 
-		ShaderDefinitions::SCENE_BUFFER tSceneBufferData;
-		std::unordered_map<IGameScene*, TRenderScene>	m_mRenderableScenes;
+		std::unordered_map<GAME_SCENE, TRenderScene>	m_mRenderableScenes;
 
 
 		ID3D11Device*					device;
@@ -64,7 +64,7 @@ namespace FTJ
 		ID3D11DepthStencilView*			DSV;
 
 		//CBUFFERS
-		ID3D11Buffer*					constantBufferScene;
+		ID3D11Buffer*					m_pSceneCBuffer;
 
 		//SAMPLERS
 		ID3D11SamplerState		*m_pClampSampler;
@@ -74,6 +74,7 @@ namespace FTJ
 		C3DContext		m_3DContext;
 		C2DContext		m_2DContext;
 
+		int m_nWindowWidth, m_nWindowHeight;
 
 	public:
 
@@ -83,11 +84,11 @@ namespace FTJ
 		void Terminate();
 
 		void Render(IGameScene* _sceneToRender);
-		void AddGameScene(IGameScene* _gameScene);
 
-		void RegisterRenderableObject(CRenderComponent* _obj);
-		void UnregisterRenderableObject(CRenderComponent* _obj);
+		void RegisterSceneCamera(IGameScene* _pGameScene, CCamera* _pCamera);
 
+		void RegisterRenderableObject(CRenderComponent* _obj, IGameScene* _pGameScene);
+		void UnregisterRenderableObject(CRenderComponent* _obj, IGameScene* _pGameScene);
 
 		CMesh* FindMesh(std::string _meshName);
 		Texture* FindTexture(std::wstring _textureName);
@@ -97,7 +98,8 @@ namespace FTJ
 		inline ID3D11SamplerState* GetWrapSampler() { return m_pWrapSampler; }
 		inline ID3D11SamplerState* GetClampSampler() { return m_pClampSampler; }
 
-		//const CCamera* GetCamera() const { return m_pCamera; }
+		inline int GetWindowWidth() const { return m_nWindowWidth; }
+		inline int GetWindowHeight() const { return m_nWindowHeight; }
 
 	private:
 

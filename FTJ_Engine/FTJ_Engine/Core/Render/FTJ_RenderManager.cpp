@@ -31,6 +31,9 @@ namespace FTJ
 
 	void CRenderManager::Initialize(HWND hWnd, int _windowWidth, int _windowHeight)
 	{
+		m_nWindowWidth	= _windowWidth;
+		m_nWindowHeight = _windowHeight;
+
 		D3D11_BUFFER_DESC bufferDesc;
 		D3D11_SUBRESOURCE_DATA pInitial;
 
@@ -87,6 +90,8 @@ namespace FTJ
 
 		//CONSTANT BUFFER SCENE/ CAMERA
 #if 1
+		ShaderDefinitions::SCENE_BUFFER tSceneBufferData;
+
 		float nearPlane = 0.1f;
 		float farPlane = 500.f;
 		float FOV = 65.f / 180.f* 3.1416f;
@@ -110,7 +115,7 @@ namespace FTJ
 		pInitial.SysMemPitch = 0; //sizeof(SEND_TO_VRAM);
 		pInitial.SysMemSlicePitch = 0;// 1;
 
-		hr = device->CreateBuffer(&bufferDesc, &pInitial, &constantBufferScene);
+		hr = device->CreateBuffer(&bufferDesc, &pInitial, &m_pSceneCBuffer);
 
 #endif
 
@@ -152,6 +157,7 @@ namespace FTJ
 		SamplerStateDesc.MaxAnisotropy = 1;
 		SamplerStateDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS; //D3D11_COMPARISON_NEVER;
 		SamplerStateDesc.MaxLOD = D3D11_FLOAT32_MAX;
+
 		if (!DXCall(device->CreateSamplerState(&SamplerStateDesc, &m_pWrapSampler)))
 			Log("Failed to create WrapSamplerState");
 		DXName(m_pWrapSampler, "WrapSampler");
@@ -163,6 +169,7 @@ namespace FTJ
 		SamplerStateDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
 		SamplerStateDesc.ComparisonFunc = D3D11_COMPARISON_NEVER;
 		SamplerStateDesc.MaxLOD = D3D11_FLOAT32_MAX;
+
 		if (!DXCall(device->CreateSamplerState(&SamplerStateDesc, &m_pClampSampler)))
 			Log("Failed to create ClampSamplerState");
 		DXName(m_pClampSampler, "ClampSampler");
@@ -171,8 +178,10 @@ namespace FTJ
 		m_pAssetManager = new CAssetManager();
 		m_pAssetManager->Initialize(device);
 
-		m_3DContext.Initialize(this, device, viewports, context, DSV, RTV);
+		m_3DContext.Initialize(this, device, viewports, context, DSV, RTV, m_pSceneCBuffer);
 		m_2DContext.Initialize(this, device, viewports, context, DSV, RTV);
+
+		m_mRenderableScenes[GAME_SCENE::SCENE_MAIN] = TRenderScene();
 	}
 
 	void CRenderManager::Terminate()
@@ -180,7 +189,7 @@ namespace FTJ
 		m_pAssetManager->Terminate();
 		delete m_pAssetManager;
 
-		constantBufferScene->Release();
+		m_pSceneCBuffer->Release();
 
 		depthBuffer->Release();
 		DSV->Release();
@@ -198,12 +207,25 @@ namespace FTJ
 
 	void CRenderManager::Render(IGameScene* _sceneToRender)
 	{
+		TRenderScene& renderScene = m_mRenderableScenes[_sceneToRender->GetGameScene()];
+
 		float clearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
 		context->ClearRenderTargetView(RTV, clearColor);
 		context->ClearDepthStencilView(DSV, D3D11_CLEAR_FLAG::D3D11_CLEAR_DEPTH, 1.0f, 0);
 
+		//map camera
+		CCamera* currentCamera = renderScene.m_pMainCamera;
+		currentCamera->CalculateMVP();
+
+		D3D11_MAPPED_SUBRESOURCE mapSubresource;
+		ZeroMemory(&mapSubresource, sizeof(D3D11_MAPPED_SUBRESOURCE));
+		context->Map(m_pSceneCBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapSubresource);
+		memcpy(mapSubresource.pData, currentCamera->GetSceneBuffer() , sizeof(SCENE_BUFFER));
+		context->Unmap(m_pSceneCBuffer, 0);
+		//end- map camera buffer
+
 		std::vector<CRenderComponent*>& m_vComponentsToRender 
-			= m_mRenderableScenes[_sceneToRender].m_vPlayableNodes;
+			= renderScene.m_vPlayableNodes;
 
 		int nCompsToRender = m_vComponentsToRender.size();
 		for (int i = 0; i < nCompsToRender; i++)
@@ -232,26 +254,34 @@ namespace FTJ
 		}
 	}
 
-	void CRenderManager::RegisterRenderableObject(CRenderComponent* _renderComponent)
+	void CRenderManager::RegisterSceneCamera(IGameScene* _pGameScene, CCamera* _pCamera)
 	{
-		//todo
-		IGameScene* scene = nullptr;
-		//eGameState _state = _renderComponent->GetRenderState();
+		m_mRenderableScenes[_pGameScene->GetGameScene()].m_pMainCamera = _pCamera;
+	}
+
+	void CRenderManager::RegisterRenderableObject(
+		CRenderComponent* _renderComponent, IGameScene* _pGameScene)
+	{
+		TRenderScene& renderScene = m_mRenderableScenes[_pGameScene->GetGameScene()];
+
 		switch (_renderComponent->GetDepth())
 		{
 		case eDepth::HUD:
-			m_mRenderableScenes[scene].m_vHUDNodes.push_back(_renderComponent);
+			renderScene.m_vHUDNodes.push_back(_renderComponent);
 			break;
 		case eDepth::Playable:
-			m_mRenderableScenes[scene].m_vPlayableNodes.push_back(_renderComponent);
+			renderScene.m_vPlayableNodes.push_back(_renderComponent);
 			break;
 		default:
 			//Log("ERROR: Unexpected case in CRenderManager::AddRenderNode");
 			break;
 		}
 	}
-	void CRenderManager::UnregisterRenderableObject(CRenderComponent* _obj)
+
+	void CRenderManager::UnregisterRenderableObject(CRenderComponent* _obj, IGameScene* _pGameScene)
 	{
+		TRenderScene& renderScene = m_mRenderableScenes[_pGameScene->GetGameScene()];
+
 		//m_vRenderableObjects.erase(_obj);
 	}
 

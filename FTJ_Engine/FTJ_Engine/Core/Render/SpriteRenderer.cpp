@@ -3,8 +3,8 @@
 namespace FTJ
 {
 
-	CSpriteRenderer::CSpriteRenderer(CGameObject* _gameObject, CRenderManager* _rm, eDepth _depth)
-		: CRenderComponent(_gameObject,_rm, _depth)
+	CSpriteRenderer::CSpriteRenderer(CGameObject* _gameObject, eDepth _depth)
+		: CRenderComponent(_gameObject, _depth)
 	{
 	}
 

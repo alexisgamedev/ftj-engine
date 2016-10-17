@@ -17,7 +17,7 @@ namespace FTJ
 
 		UINT			m_nVertices;
 	public:
-		MeshRenderer(CGameObject* _gameObject, CRenderManager* _rm, std::string _modelName, eDepth _depth = Playable, bool _transparent = false);
+		MeshRenderer(CGameObject* _gameObject, std::string _modelName, eDepth _depth = Playable, bool _transparent = false);
 
 		~MeshRenderer();
 

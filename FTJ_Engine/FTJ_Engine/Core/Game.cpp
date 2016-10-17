@@ -6,6 +6,8 @@ using namespace FTJ;
 
 CGame::CGame(HINSTANCE hinst, WNDPROC proc)
 {
+	m_pCurrentGameScene = nullptr;
+
 	xTime = new XTime();
 
 	CInputManager::CreateInstance();
@@ -48,6 +50,7 @@ CGame::CGame(HINSTANCE hinst, WNDPROC proc)
 	m_pInputManager = CInputManager::GetInstance();
 
 	m_vGameScenes.push_back(new CMainGameScene(this));
+	SwitchGameScene(GAME_SCENE::SCENE_MAIN);
 }
 
 //************************************************************

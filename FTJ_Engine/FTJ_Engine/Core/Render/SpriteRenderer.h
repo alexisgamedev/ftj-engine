@@ -12,7 +12,7 @@ namespace FTJ
 		T2DContextInfo			m_t2DContextInfo;
 
 	public:
-		CSpriteRenderer(CGameObject* _gameObject, CRenderManager* _rm, eDepth _depth);
+		CSpriteRenderer(CGameObject* _gameObject, eDepth _depth);
 		~CSpriteRenderer();
 
 		inline ID3D11Buffer* GetVertexBuffer() { return m_pVertexBuffer.p; }

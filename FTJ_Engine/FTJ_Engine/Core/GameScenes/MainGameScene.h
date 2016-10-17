@@ -3,9 +3,13 @@
 
 namespace FTJ
 {
+	class CCamera;
+
 	class CMainGameScene :
 		public IGameScene
 	{
+		CCamera* m_pCamera;
+
 	public:
 		CMainGameScene(CGame* _pGame);
 		~CMainGameScene();

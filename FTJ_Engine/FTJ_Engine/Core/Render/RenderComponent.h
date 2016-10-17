@@ -27,7 +27,7 @@ namespace FTJ
 		CTransform* m_pTransform;
 
 	public:
-		CRenderComponent(CGameObject* _gameObject, CRenderManager* _rm, eDepth _depth);
+		CRenderComponent(CGameObject* _gameObject, eDepth _depth);
 		~CRenderComponent();
 
 		CTransform* GetTransform() const { return m_pTransform; }

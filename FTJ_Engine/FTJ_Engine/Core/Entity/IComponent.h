@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 
+#define OEAddComponent(gObj, T) gObj->AddComponent(T, typeid(*T).name())
+
 namespace FTJ
 {
 	class CGameObject;

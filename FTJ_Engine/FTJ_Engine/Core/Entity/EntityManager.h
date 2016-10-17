@@ -4,6 +4,7 @@
 namespace FTJ
 {
 	class IGameScene;
+	class CCamera;
 
 	class CEntityManager
 	{
@@ -22,7 +23,7 @@ namespace FTJ
 		void DestroyGameObjects();
 
 		CGameObject* Create_EmptyGameObject();
-		CGameObject* Create_CameraGameObject();
+		CCamera* Create_CameraGameObject();
 
 		IGameScene* GetGameScene() const { return m_pGameScene; }
 

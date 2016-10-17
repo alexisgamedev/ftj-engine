@@ -25,6 +25,8 @@ namespace FTJ
 
 	struct ThreadMeshData
 	{
+		std::string nameKey;//mesh name.extension
+
 		std::string path;
 		ID3D11Device* device;
 		std::mutex* mutex;
@@ -34,7 +36,9 @@ namespace FTJ
 
 	struct ThreadTextureData
 	{
-		const wchar_t* path;
+		std::wstring nameKey;//texture name.extension
+
+		std::wstring path;
 		ID3D11Device* device;
 		std::mutex* mutex;
 
