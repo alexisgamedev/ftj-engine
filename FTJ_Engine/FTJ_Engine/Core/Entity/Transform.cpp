@@ -36,7 +36,11 @@ namespace FTJ
 
 	void CTransform::ScaleUniform(float _scale)
 	{
-		this->m_Transform = XMMatrixScaling(_scale, _scale, _scale);
+		m_v3Scale.m128_f32[0] = _scale;
+		m_v3Scale.m128_f32[1] = _scale; 
+		m_v3Scale.m128_f32[2] = _scale;
+
+		//this->m_Transform = XMMatrixScaling(_scale, _scale, _scale);
 		//m_v3Scale.setValue(_scale, _scale, _scale);
 	}
 

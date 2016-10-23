@@ -238,19 +238,19 @@
     <ClInclude Include="Core\Render\MeshRenderer.h">
       <Filter>Render</Filter>
     </ClInclude>
+    <ClInclude Include="Core\FTJ_Console.h">
+      <Filter>Core\Console</Filter>
+    </ClInclude>
     <ClInclude Include="Core\Log\DXLog.h">
       <Filter>Core\Console</Filter>
     </ClInclude>
     <ClInclude Include="Core\Log\DXLog.hpp">
       <Filter>Core\Console</Filter>
     </ClInclude>
-    <ClInclude Include="Core\FTJ_Console.h">
+    <ClInclude Include="Core\Log\Log.h">
       <Filter>Core\Console</Filter>
     </ClInclude>
     <ClInclude Include="Core\Log\Log.hpp">
-      <Filter>Core\Console</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\Log\Log.h">
       <Filter>Core\Console</Filter>
     </ClInclude>
   </ItemGroup>

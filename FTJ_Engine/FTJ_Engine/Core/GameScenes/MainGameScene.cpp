@@ -35,6 +35,8 @@ namespace FTJ
 	/*virtual*/ void CMainGameScene::OnScene_Update(const float _deltaTime) //override
 	{
 		m_EntityManager.Update(_deltaTime);
+
+		m_EntityManager.DestroyGameObjects();
 	}
 	/*virtual*/ void CMainGameScene::OnScene_Exit() //override
 	{
