@@ -92,6 +92,8 @@ namespace FTJ
 
 	int CMesh::LoadBIN(const char* path, CMesh* _pMesh)
 	{
+
+
 		return 1;
 	}
 
