@@ -25,7 +25,7 @@ SamplerState SampleTypeWrap  : register(s1);
 
 float4 main(PS_INPUT input) : SV_TARGET
 {
-	float4 AmbientLight = float4(0.9, 0.2, 0.9, 1);
+	float4 AmbientLight = float4(0.9, 0.9, 0.9, 1);
 	float4 SurfaceColor = baseTexture.Sample(SampleTypeWrap, input.UV.xy);
 
 	float4 direccionLuz = float4(0.5, -1, 0.5, 0);
