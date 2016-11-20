@@ -82,8 +82,8 @@ bool CGame::Run()
 	{
 		m_vGameScenes[i]->OnScene_Update(dt);
 	}
-
 	m_pInputManager->UpdateKeyStates(dt);
+
 	//RENDER
 	m_pRenderManager->Render(m_pCurrentGameScene);
 
