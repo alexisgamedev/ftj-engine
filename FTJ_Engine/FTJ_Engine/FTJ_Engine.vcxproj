@@ -108,6 +108,7 @@
     <ClCompile Include="Core\Render\RenderComponent.cpp" />
     <ClCompile Include="Core\Render\SpriteRenderer.cpp" />
     <ClCompile Include="Core\Time\XTime.cpp" />
+    <ClCompile Include="Game\Entities\CameraBehavior.cpp" />
     <ClCompile Include="Game\Entities\Player.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -144,6 +145,7 @@
     <ClInclude Include="Core\Render\RenderComponent.h" />
     <ClInclude Include="Core\Render\SpriteRenderer.h" />
     <ClInclude Include="Core\Time\XTime.h" />
+    <ClInclude Include="Game\Entities\CameraBehavior.h" />
     <ClInclude Include="Game\Entities\Player.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>

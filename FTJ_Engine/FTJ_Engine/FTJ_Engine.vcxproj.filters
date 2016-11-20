@@ -146,6 +146,9 @@
     <ClCompile Include="Core\Log\Log.cpp">
       <Filter>Core\Console</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Entities\CameraBehavior.cpp">
+      <Filter>Behaviors</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Time\XTime.h">
@@ -253,6 +256,7 @@
     <ClInclude Include="Core\Log\Log.hpp">
       <Filter>Core\Console</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Entities\CameraBehavior.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Assets\Shaders\Default2D_GS.hlsl">

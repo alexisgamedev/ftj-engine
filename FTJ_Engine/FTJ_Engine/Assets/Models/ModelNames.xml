@@ -1,6 +1,6 @@
 <Models>
   <!--LEVEL MODELS-->
   <ModelInfo Name="star.obj" />
-  <ModelInfo Name="hand.obj" />
-  <ModelInfo Name="dragon.fbx" />
+  <!--<ModelInfo Name="hand.obj" />-->
+  <!--<ModelInfo Name="dragon.fbx" />-->
 </Models>

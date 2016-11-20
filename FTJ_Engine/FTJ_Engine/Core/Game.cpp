@@ -77,8 +77,13 @@ bool CGame::Run()
 
 	m_pEventManager->Update();
 
-	m_pInputManager->UpdateKeyStates(dt);
 
+	for (size_t i = 0; i < m_vGameScenes.size(); i++)
+	{
+		m_vGameScenes[i]->OnScene_Update(dt);
+	}
+
+	m_pInputManager->UpdateKeyStates(dt);
 	//RENDER
 	m_pRenderManager->Render(m_pCurrentGameScene);
 
