@@ -23,35 +23,38 @@ CameraBehavior::~CameraBehavior()
 
 	auto mouseInfo = CInputManager::GetInstance()->GetMouseInput();
 
-	float deltaX = (int)mouseInfo.x - (int)mouseInfo.prevX;
-	float deltaY = (int)mouseInfo.y - (int)mouseInfo.prevY;
-
-	const float sensitivity = 1.5f;
-
-	//if (abs(deltaX) > abs(deltaY))
-	//{
-	//	XMVECTOR ejeY = transform->GetUp();
-
-	//	float angle = deltaX / 800;
-	//	transform->Rotate(ejeY, angle * sensitivity);
-	//}
-	//else if (abs(deltaY) > abs(deltaX))
-	//{
-	//	XMVECTOR ejeX = transform->GetRight();
-
-	//	float angle = deltaY / 800;
-	//	transform->Rotate(ejeX, angle * sensitivity);
-	//}
-	//else
+	//if (true == CInputManager::GetInstance()->GetKeyDown(VK_LBUTTON))
 	{
-		float angleY = deltaX / 800;
-		float angleX = deltaY / 800;
+		float deltaX = (int)mouseInfo.x - (int)mouseInfo.prevX;
+		float deltaY = (int)mouseInfo.y - (int)mouseInfo.prevY;
 
-		XMMATRIX rotY = XMMatrixRotationNormal(transform->GetUp(), angleY);
-		XMMATRIX rotX = XMMatrixRotationNormal(transform->GetRight(), angleX);
+		const float sensitivity = 1.f;
 
-		XMMATRIX rotationM = rotY * rotX;
+		if (abs(deltaX) > abs(deltaY))
+		{
+			XMVECTOR ejeY = transform->GetUp();
 
-		transform->Multiply(rotationM);
+			float angle = deltaX / 800;
+			transform->Rotate(ejeY, angle * sensitivity);
+		}
+		else if (abs(deltaY) > abs(deltaX))
+		{
+			XMVECTOR ejeX = transform->GetRight();
+
+			float angle = deltaY / 800;
+			transform->Rotate(ejeX, angle * sensitivity);
+		}
 	}
+	//else
+	//{
+	//	float angleY = deltaX / 800;
+	//	float angleX = deltaY / 800;
+
+	//	XMMATRIX rotY = XMMatrixRotationNormal(transform->GetUp(), angleY);
+	//	XMMATRIX rotX = XMMatrixRotationNormal(transform->GetRight(), angleX);
+
+	//	XMMATRIX rotationM = rotY * rotX;
+
+	//	transform->Multiply(rotationM);
+	//}
 }
