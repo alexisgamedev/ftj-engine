@@ -15,7 +15,7 @@ namespace FTJ
 	__declspec(align(16)) class CTransform : public FTJ::IComponent
 	{
 		XMVECTOR m_v3Scale;
-		XMMATRIX m_Transform;//stores position
+		XMMATRIX m_Transform;//stores position + rotation
 
 	public:
 		CTransform(CGameObject *_owner);
@@ -26,8 +26,10 @@ namespace FTJ
 		void ScaleUniform(float _scale);
 		//void SetRotation(btQuaternion& _newRotation);
 
+		void SetTransform(XMMATRIX& _m){ m_Transform = _m; }
+
 		//btQuaternion GetRotation() const { return m_Transform.getRotation(); }
-		void Multiply(XMMATRIX& _m);
+		//void Multiply(XMMATRIX& _m);
 
 		XMVECTOR GetForward() const;
 		XMVECTOR GetUp() const;

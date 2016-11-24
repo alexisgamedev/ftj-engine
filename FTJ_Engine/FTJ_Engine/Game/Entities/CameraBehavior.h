@@ -3,6 +3,8 @@
 
 class CameraBehavior : public FTJ::IBehavior
 {
+	XMMATRIX translationMat;
+	XMMATRIX rotationMat;
 
 	virtual void Update(const float fDeltaTime);//gets call through the ObjectManager
 public:

@@ -1,6 +1,7 @@
 #include "Game.h"
 
 #include "FTJ_Console.h"
+#include "Log\Log.h"
 
 using namespace FTJ;
 
@@ -40,6 +41,7 @@ CGame::CGame(HINSTANCE hinst, WNDPROC proc)
 #pragma endregion
 
 	FTJ::Console::CreateConsoleWindow();
+	//LogSetUp(L"FTJ");
 
 	m_pRenderManager = CRenderManager::GetInstance();
 	m_pRenderManager->Initialize(window, BACKBUFFER_WIDTH, BACKBUFFER_HEIGHT);

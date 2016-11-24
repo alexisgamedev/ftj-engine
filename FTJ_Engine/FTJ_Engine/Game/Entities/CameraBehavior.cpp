@@ -2,15 +2,23 @@
 #include "../../Core/Input/InputManager.h"
 
 #include "../../Core/Entity/GameObject.h"
-#include "../../Core/Entity/Transform.h"
 
 #include "../../Core/FTJ_Console.h"
+#include "../../Core/Log/Log.h"
 
 using namespace FTJ;
 
 CameraBehavior::CameraBehavior(FTJ::CGameObject* _go) : FTJ::IBehavior(_go)
 {
 	OEAddComponent(_go, this);
+
+	CInputManager::GetInstance()->ActivateKey(VK_LBUTTON);
+
+	translationMat = XMMatrixTranslationFromVector(m_pTransform->GetPosition());
+	rotationMat = XMMatrixIdentity();
+
+	XMMATRIX& m = XMMatrixMultiply(rotationMat, translationMat);
+	m_pTransform->SetTransform(m);
 }
 
 CameraBehavior::~CameraBehavior()
@@ -19,42 +27,36 @@ CameraBehavior::~CameraBehavior()
 
 /*virtual*/ void CameraBehavior::Update(const float fDeltaTime)
 {
-	CTransform* transform = GetGameObject()->GetTransform();
-
 	auto mouseInfo = CInputManager::GetInstance()->GetMouseInput();
 
-	//if (true == CInputManager::GetInstance()->GetKeyDown(VK_LBUTTON))
+	if (true == CInputManager::GetInstance()->GetKeyDown(VK_LBUTTON))
 	{
-		float deltaX = (int)mouseInfo.x - (int)mouseInfo.prevX;
-		float deltaY = (int)mouseInfo.y - (int)mouseInfo.prevY;
+		float deltaX = (float)mouseInfo.x - (float)mouseInfo.prevX;
+		float deltaY = (float)mouseInfo.y - (float)mouseInfo.prevY;
 
-		const float sensitivity = 1.f;
+		const float MOUSE_SENSITIVITY = 12.f;
 
-		if (abs(deltaX) > abs(deltaY))
+		translationMat = XMMatrixTranslationFromVector(m_pTransform->GetPosition());
+
+		if (deltaY != 0 || deltaX != 0)
 		{
-			XMVECTOR ejeY = transform->GetUp();
+			if (abs(deltaX) > abs(deltaY))
+			{
+				XMVECTOR axis = { 0, 1, 0, 1 };
 
-			float angle = deltaX / 800;
-			transform->Rotate(ejeY, angle * sensitivity);
-		}
-		else if (abs(deltaY) > abs(deltaX))
-		{
-			XMVECTOR ejeX = transform->GetRight();
+				float angleX = -deltaX * MOUSE_SENSITIVITY* fDeltaTime;
+				rotationMat = XMMatrixMultiply(rotationMat, XMMatrixRotationNormal(axis, angleX));
+			}
+			else if (abs(deltaY) > abs(deltaX))
+			{
+				XMVECTOR axis = { 1, 0, 0, 1 };
 
-			float angle = deltaY / 800;
-			transform->Rotate(ejeX, angle * sensitivity);
+				float angleY = -deltaY * MOUSE_SENSITIVITY* fDeltaTime;
+				rotationMat = XMMatrixMultiply(XMMatrixRotationNormal(axis, angleY), rotationMat);
+			}
+
+			XMMATRIX& m = XMMatrixMultiply(rotationMat, translationMat);
+			m_pTransform->SetTransform(m);
 		}
 	}
-	//else
-	//{
-	//	float angleY = deltaX / 800;
-	//	float angleX = deltaY / 800;
-
-	//	XMMATRIX rotY = XMMatrixRotationNormal(transform->GetUp(), angleY);
-	//	XMMATRIX rotX = XMMatrixRotationNormal(transform->GetRight(), angleX);
-
-	//	XMMATRIX rotationM = rotY * rotX;
-
-	//	transform->Multiply(rotationM);
-	//}
 }

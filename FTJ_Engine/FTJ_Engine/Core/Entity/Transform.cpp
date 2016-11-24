@@ -69,10 +69,10 @@ namespace FTJ
 		return this->m_Transform.r[0];
 	}
 
-	void CTransform::Multiply(XMMATRIX& _m)
-	{
-		m_Transform *= _m;
-	}
+	//void CTransform::Multiply(XMMATRIX& _m)
+	//{
+	//	m_Transform *= _m;
+	//}
 
 	//void IEntity::Translate(btVector3& _translation)
 	//{
