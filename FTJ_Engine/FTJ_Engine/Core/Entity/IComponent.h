@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <typeinfo>
 
 #define OEAddComponent(gObj, T) gObj->AddComponent(T, typeid(*T).name())
 

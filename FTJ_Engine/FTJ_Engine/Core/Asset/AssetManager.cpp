@@ -156,7 +156,7 @@ namespace FTJ
 
 	//============ACCESORS
 
-	CMesh* CAssetManager::GetMesh(std::string _meshName) //const
+	CMesh* CAssetManager::GetMesh(std::string _meshName)
 	{
 		if (m_Meshes.find(_meshName) == m_Meshes.end())
 		{
@@ -166,7 +166,7 @@ namespace FTJ
 		return m_Meshes[_meshName];
 	}
 
-	Texture* CAssetManager::GetTexture(std::wstring _textureName) //const
+	Texture* CAssetManager::GetTexture(std::wstring _textureName)
 	{
 		if (m_Textures.find(_textureName) == m_Textures.end())
 		{

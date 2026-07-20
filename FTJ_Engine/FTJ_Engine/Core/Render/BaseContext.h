@@ -14,9 +14,6 @@
 #include <d3d11.h>
 #pragma comment(lib, "d3d11.lib")
 
-// Include for smart com pointers
-#include <atlbase.h>
-
 #include <vector>
 using namespace std;
 

@@ -27,9 +27,7 @@ namespace FTJ
 			XMMatrixPerspectiveFovLH(FOV, aspectRatio, nearPlane, farPlane);
 	}
 
-	CCamera::~CCamera()
-	{
-	}
+	CCamera::~CCamera(){}
 
 	void CCamera::CalculateMVP(XMMATRIX& _rotation, XMMATRIX& _translation)
 	{
@@ -40,25 +38,8 @@ namespace FTJ
 
 	void CCamera::CalculateMVP()
 	{
-		//XMMATRIX _translation = XMMatrixTranslation(
-		//	GetPosition().m128_f32[0],
-		//	GetPosition().y(),
-		//	GetPosition().z());
-
-		//XMVECTOR quat = m_Transform.getRotation().get128();
-		//XMMATRIX _rotation = XMMatrixRotationQuaternion(quat);
-
-
-#if 0
-		XMVECTOR position = GetGameObject()->GetTransform()->GetPosition();
-		XMMATRIX translation = XMMatrixTranslation(position.m128_f32[0], position.m128_f32[1], position.m128_f32[2]);
-
-		CalculateMVP(XMMatrixIdentity(),
-			translation);
-#else
 		m_MVP.viewMatrix = GetGameObject()->GetTransform()->CalculateWorldMatrix();
 		XMVECTOR determinant = XMMatrixDeterminant(m_MVP.viewMatrix);
 		m_MVP.viewMatrix = XMMatrixInverse(&determinant, m_MVP.viewMatrix);
-#endif
 	}
 }

@@ -3,8 +3,6 @@
 
 #include "FTJ_ShaderDefinitions.h"
 
-#include "atlbase.h"
-
 namespace FTJ
 {
 	using namespace ShaderDefinitions;

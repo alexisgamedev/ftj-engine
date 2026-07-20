@@ -1,8 +1,6 @@
 #include "IComponent.h"
 #include "GameObject.h"
 
-#include <typeinfo.h>
-
 namespace FTJ 
 {
 	IComponent::IComponent(CGameObject* _pGameObject)
